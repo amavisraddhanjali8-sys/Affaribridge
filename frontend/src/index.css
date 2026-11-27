@@ -1,0 +1,767 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #22577a;
+  --color-secondary: #a8aebc;
+  --color-logo-red: #e60000;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --screen-ssm: 480px;
+  --screen-sm: 640px;
+  --screen-md: 768px;
+  --screen-lg: 1024px;
+  --screen-xl: 1280px;
+  --screen-2xl: 1536px;
+
+  --text-heading-1: clamp(2rem, 5vw, 3rem);
+  --text-heading-2: clamp(1.75rem, 4vw, 2.25rem);
+  --text-heading-3: clamp(1.5rem, 3.5vw, 2rem);
+  --text-subheading: clamp(1.25rem, 2.5vw, 1.5rem);
+  --text-paragraph-lg: clamp(1.125rem, 2vw, 1.25rem);
+  --text-paragraph: clamp(1rem, 1.5vw, 1.125rem);
+  --text-paragraph-sm: clamp(0.875rem, 1vw, 1rem);
+  --text-caption: clamp(0.75rem, 0.9vw, 0.875rem);
+}
+
+:root {
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-white);
+    overflow-x: clip;
+  }
+
+  *,
+  *::after,
+  *::before {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans), sans-serif;
+  }
+
+  button,
+  a,
+  [role="button"],
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+}
+
+/* Prevent iOS Safari auto-zoom on form controls < 16px while keeping desktop sizing crisp */
+@media (max-width: 767px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"],
+  input[type="search"],
+  input[type="number"],
+  input[type="url"],
+  input:not([type]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+/* Hide scrollbars cleanly on mobile horizontal snap carousels / filter rails */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.about-section-spacing {
+  padding-block: clamp(24px, 6vw, 72px);
+}
+
+.about-page-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 6vw, 72px);
+}
+
+.submit-btn-red {
+  border-radius: 10px;
+  border: 1px solid transparent;
+  padding: 11px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--color-logo-red);
+  color: var(--color-white);
+  box-shadow: 0 8px 22px rgba(230, 0, 0, 0.22);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.submit-btn-red:hover {
+  transform: translateY(-1px);
+}
+
+.submit-btn-red:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@keyframes roadmapDashFlow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes roadmapBeaconPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.38);
+    opacity: 0.15;
+  }
+}
+
+.roadmap-dash-flow {
+  animation: roadmapDashFlow 1.6s linear infinite;
+}
+
+.roadmap-beacon-pulse {
+  animation: roadmapBeaconPulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roadmap-dash-flow,
+  .roadmap-beacon-pulse {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   Request Quote CTA — Floating, Animated Gradient, Neon & Glassy FX
+   ========================================================= */
+@keyframes rqFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes rqGradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes rqNeonBreath {
+  0%,
+  100% {
+    box-shadow:
+      0 8px 22px -6px rgba(34, 87, 122, 0.55),
+      0 0 12px rgba(51, 147, 184, 0.42),
+      0 0 24px rgba(56, 189, 248, 0.22),
+      inset 0 1px 1px rgba(255, 255, 255, 0.52);
+  }
+  50% {
+    box-shadow:
+      0 12px 28px -6px rgba(34, 87, 122, 0.72),
+      0 0 18px rgba(56, 189, 248, 0.68),
+      0 0 36px rgba(92, 182, 210, 0.42),
+      inset 0 1px 1.5px rgba(255, 255, 255, 0.7);
+  }
+}
+
+@keyframes rqGlassSweep {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+  }
+  45%,
+  100% {
+    transform: translateX(240%) skewX(-24deg);
+  }
+}
+
+.request-quote-fx {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 9999px !important;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 24px -10px rgba(15, 23, 42, 0.55);
+  transition:
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.24s ease,
+    color 0.18s ease,
+    border-color 0.22s ease,
+    box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.request-quote-fx::before {
+  content: "";
+  position: absolute;
+  inset: 1px 8px auto 8px;
+  height: 44%;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.request-quote-fx::after {
+  content: "";
+  position: absolute;
+  top: -15%;
+  left: 0;
+  width: 36%;
+  height: 130%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.request-quote-fx:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: rgba(147, 197, 253, 0.45);
+  background: linear-gradient(135deg, #1d4ed8 0%, #0d9488 100%);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 14px 30px -10px rgba(29, 78, 216, 0.52);
+}
+
+.request-quote-fx:hover:not(:disabled)::after {
+  opacity: 1;
+  animation: tactileSweep 1.15s ease-in-out;
+}
+
+.request-quote-fx:focus-visible {
+  outline: none;
+  border-color: #60a5fa;
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.28),
+    0 10px 24px -8px rgba(15, 23, 42, 0.45);
+}
+
+.request-quote-fx:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 6px 14px -6px rgba(15, 23, 42, 0.45);
+}
+
+.request-quote-fx:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   Silent Visual Ringing Call Animation (Zero Audio)
+   ========================================================= */
+@keyframes phoneWaveExpand {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.78;
+  }
+  70% {
+    opacity: 0.28;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+@keyframes handsetSilentRing {
+  0%,
+  42%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  6% {
+    transform: rotate(-16deg) scale(1.08);
+  }
+  12% {
+    transform: rotate(15deg) scale(1.08);
+  }
+  18% {
+    transform: rotate(-14deg) scale(1.08);
+  }
+  24% {
+    transform: rotate(12deg) scale(1.06);
+  }
+  30% {
+    transform: rotate(-7deg) scale(1.03);
+  }
+  36% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.silent-ring-beacon {
+  overflow: visible;
+}
+
+.silent-ring-wave {
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 1.5px solid rgba(51, 147, 184, 0.65);
+  pointer-events: none;
+  animation: phoneWaveExpand 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.silent-ring-wave-2 {
+  animation-delay: 0.8s;
+}
+
+.silent-ring-wave-3 {
+  animation-delay: 1.6s;
+}
+
+.silent-ring-handset {
+  animation: handsetSilentRing 2.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.silent-ring-beacon[data-active="true"] .silent-ring-wave {
+  border-color: rgba(56, 189, 248, 0.9);
+  animation-duration: 1.35s;
+}
+
+.silent-ring-beacon[data-active="true"] .silent-ring-handset,
+.group:hover .silent-ring-handset {
+  animation-duration: 1.15s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vintagePhoneFallback {
+  0%,
+  100% {
+    transform: scale(0.96) rotate(0deg);
+  }
+  20% {
+    transform: scale(1.1) rotate(-7deg);
+  }
+  30% {
+    transform: scale(1.12) rotate(7deg);
+  }
+  40% {
+    transform: scale(1.1) rotate(-6deg);
+  }
+  50% {
+    transform: scale(1.06) rotate(4deg);
+  }
+  60% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.vintage-phone-fallback-anim {
+  animation: vintagePhoneFallback 2.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .request-quote-fx,
+  .request-quote-fx::after,
+  .silent-ring-wave,
+  .silent-ring-handset,
+  .vintage-phone-fallback-anim,
+  .tactile-pill-btn::after,
+  .contact-card-sheen {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
+   Architectural Luxury Pill Buttons (Makarovsky & Haven Inspired)
+   ========================================================= */
+@keyframes tactileSweep {
+  0% {
+    transform: translateX(-160%) skewX(-22deg);
+  }
+  55%,
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+.tactile-pill-frame {
+  position: relative;
+  display: inline-flex;
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.tactile-pill-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 9999px;
+  letter-spacing: -0.01em;
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%);
+  color: #ffffff !important;
+  text-shadow: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 10px 24px -10px rgba(29, 78, 216, 0.5);
+  transition:
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.24s ease,
+    color 0.18s ease,
+    border-color 0.22s ease,
+    box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tactile-pill-btn::before {
+  content: "";
+  position: absolute;
+  inset: 1px 10px auto 10px;
+  height: 42%;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tactile-pill-btn::after {
+  content: "";
+  position: absolute;
+  top: -15%;
+  left: 0;
+  width: 36%;
+  height: 130%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Tone: Obsidian / Navy Architectural Pill (Luxora Haven Primary) */
+.tactile-pill-btn[data-tone="navy"] {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: linear-gradient(135deg, #0b1324 0%, #162447 100%);
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 12px 26px -10px rgba(11, 19, 36, 0.58);
+}
+
+/* Tone: Pure Architectural White / Pearl Glass Pill (Makarovsky Excursion CTA) */
+.tactile-pill-btn[data-tone="pearl"] {
+  border-color: rgba(226, 232, 240, 0.92);
+  background: rgba(255, 255, 255, 0.96);
+  color: #0f172a !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 10px 24px -10px rgba(15, 23, 42, 0.22);
+}
+
+/* Tone: Warm Architectural Gold / Amber Accent Pill */
+.tactile-pill-btn[data-tone="amber"] {
+  border-color: rgba(251, 191, 36, 0.4);
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 10px 24px -10px rgba(180, 83, 9, 0.48);
+}
+
+/* Tone: Deep Obsidian-Rose / Crimson Accent Pill */
+.tactile-pill-btn[data-tone="crimson"] {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 12px 26px -10px rgba(15, 23, 42, 0.52);
+}
+
+/* Tone: Jewel Emerald-Teal Architectural Pill */
+.tactile-pill-btn[data-tone="emerald"] {
+  border-color: rgba(45, 212, 191, 0.35);
+  background: linear-gradient(135deg, #0d9488 0%, #059669 100%);
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 10px 24px -10px rgba(13, 148, 136, 0.48);
+}
+
+/* Refined Hover States: Smooth Elevation & Harmonious Color Depth */
+.tactile-pill-btn:hover:not(:disabled):not([data-loading="true"]) {
+  transform: translateY(-2px);
+  border-color: rgba(147, 197, 253, 0.55);
+  background: linear-gradient(135deg, #1e40af 0%, #0284c7 100%);
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 16px 32px -10px rgba(29, 78, 216, 0.56);
+}
+
+.tactile-pill-btn[data-tone="navy"]:hover:not(:disabled):not([data-loading="true"]) {
+  border-color: rgba(96, 165, 250, 0.45);
+  background: linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%);
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 16px 32px -10px rgba(29, 78, 216, 0.52);
+}
+
+.tactile-pill-btn[data-tone="pearl"]:hover:not(:disabled):not([data-loading="true"]) {
+  border-color: rgba(29, 78, 216, 0.3);
+  background: #ffffff;
+  color: #1d4ed8 !important;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 16px 30px -10px rgba(15, 23, 42, 0.28);
+}
+
+.tactile-pill-btn[data-tone="amber"]:hover:not(:disabled):not([data-loading="true"]) {
+  border-color: rgba(253, 224, 71, 0.5);
+  background: linear-gradient(135deg, #b45309 0%, #92400e 100%);
+  color: #ffffff !important;
+  box-shadow: 0 16px 30px -10px rgba(180, 83, 9, 0.52);
+}
+
+.tactile-pill-btn[data-tone="crimson"]:hover:not(:disabled):not([data-loading="true"]) {
+  border-color: rgba(147, 197, 253, 0.5);
+  background: linear-gradient(135deg, #1d4ed8 0%, #0d9488 100%);
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 16px 32px -10px rgba(29, 78, 216, 0.52);
+}
+
+.tactile-pill-btn[data-tone="emerald"]:hover:not(:disabled):not([data-loading="true"]) {
+  border-color: rgba(110, 231, 183, 0.5);
+  background: linear-gradient(135deg, #0f766e 0%, #047857 100%);
+  color: #ffffff !important;
+  box-shadow: 0 16px 30px -10px rgba(13, 148, 136, 0.52);
+}
+
+.tactile-pill-btn:hover:not(:disabled)::after {
+  opacity: 1;
+  animation: tactileSweep 1.15s ease-in-out;
+}
+
+.tactile-pill-btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.28),
+    0 10px 24px -8px rgba(15, 23, 42, 0.4);
+}
+
+.tactile-pill-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.tactile-pill-btn[data-loading="true"] {
+  border-color: rgba(96, 165, 250, 0.5);
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+  color: #ffffff !important;
+  box-shadow: 0 10px 24px -8px rgba(29, 78, 216, 0.5);
+}
+
+.tactile-pill-btn[data-loading="true"]::after {
+  opacity: 1;
+  animation: tactileSweep 1.35s ease-in-out infinite;
+}
+
+.tactile-pill-btn:disabled:not([data-loading="true"]) {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+/* Soft diagonal sheen on gradient cards */
+.contact-card-sheen {
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.14) 44%,
+    rgba(255, 255, 255, 0.04) 56%,
+    rgba(255, 255, 255, 0) 78%
+  );
+}
+
+/* =========================================================
+   Universal Interactive Button Micro-Animations Across All Pages
+   (Uses independent scale & translate CSS properties so Tailwind
+    -translate-y-1/2 or transforms never collide)
+   ========================================================= */
+button:not(:disabled):not(.no-btn-fx),
+[role="button"]:not([aria-disabled="true"]):not(.no-btn-fx),
+a.btn-anim-fx {
+  transition:
+    translate 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    scale 0.16s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.18s ease,
+    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    opacity 0.18s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button:not(:disabled):not(.no-btn-fx):not(.request-quote-fx):not(.tactile-pill-btn):not([data-testid="floating-chatbot-ball"]):hover,
+  [role="button"]:not([aria-disabled="true"]):not(.no-btn-fx):not(.request-quote-fx):not(.tactile-pill-btn):hover,
+  a.btn-anim-fx:hover {
+    translate: 0 -1.5px;
+    scale: 1.018;
+    filter: brightness(1.03);
+  }
+}
+
+button:not(:disabled):not(.no-btn-fx):not(.request-quote-fx):not(.tactile-pill-btn):not([data-testid="floating-chatbot-ball"]):active,
+[role="button"]:not([aria-disabled="true"]):not(.no-btn-fx):not(.request-quote-fx):not(.tactile-pill-btn):active,
+a.btn-anim-fx:active {
+  translate: 0 0.5px;
+  scale: 0.968;
+  filter: brightness(0.98);
+}
+
+button:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid rgba(51, 147, 184, 0.55);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  [role="button"],
+  a.btn-anim-fx {
+    transition-duration: 0.01ms !important;
+  }
+  button:hover,
+  button:active,
+  [role="button"]:hover,
+  [role="button"]:active,
+  a.btn-anim-fx:hover,
+  a.btn-anim-fx:active {
+    translate: none !important;
+    scale: 1 !important;
+  }
+}
+
+/* =========================================================
+   Branded Innovista Buffering Circle & Antd Spin Indicator
+   ========================================================= */
+@keyframes innovistaSpinRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.innovista-spin-ring {
+  animation: innovistaSpinRotate 0.95s linear infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .innovista-spin-ring {
+    animation-duration: 2.8s;
+  }
+}
+
+.ant-spin .ant-spin-dot:has(.innovista-spin-indicator),
+.ant-spin-dot.innovista-spin-indicator {
+  width: auto !important;
+  height: auto !important;
+  font-size: inherit !important;
+}
+
+.ant-spin-nested-loading > div > .ant-spin .ant-spin-dot:has(.innovista-spin-indicator) {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) !important;
+}
+
+

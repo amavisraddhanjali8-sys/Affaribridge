@@ -1,0 +1,87 @@
+.container {
+  width: 100%;
+  padding: clamp(24px, 4vw, 48px) 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+  min-height: 360px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  pointer-events: auto;
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: default;
+  padding: 2.25rem;
+}
+
+.avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+  border: 3px solid #f1f5f9;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.designation {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 700;
+  color: var(--color-primary, #22577a);
+  margin: 0 0 0.25rem 0;
+}
+
+.role {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 1rem;
+}
+
+.feedback {
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  line-height: 1.7;
+  color: #334155;
+  max-width: 650px;
+  font-style: italic;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 1.5rem 0;
+  }
+
+  .card {
+    min-height: auto;
+    padding: 1.5rem 1.15rem;
+  }
+
+  .avatar {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 0.75rem;
+  }
+
+  .designation {
+    font-size: 1.05rem;
+  }
+
+  .feedback {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+}

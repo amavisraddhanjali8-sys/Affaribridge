@@ -1,0 +1,1146 @@
+AFFARI BRIDGE — Comprehensive Platform Enhancement Instructions
+
+1. Primary development objective
+
+Act as a senior software architect, full-stack developer, business strategist, real estate industry specialist, UX designer, cybersecurity engineer and business process automation specialist.
+
+Enhance the existing Affari Bridge website into a comprehensive, scalable, multi-tenant real estate marketplace, property lifecycle management platform and distributed professional service orchestration ecosystem.
+
+Affari Bridge must operate as an asset-light business that connects customers, property owners, agents, professional organisations, contractors, suppliers and other service providers through a central digital infrastructure.
+
+The platform must deliver real customer value while protecting proprietary business strategies, commercial arrangements, internal algorithms and competitive intelligence.
+
+Before development, inspect the existing codebase, database, authentication mechanisms, APIs, frontend components, deployment configurations and completed features. Preserve existing functional capabilities and brand identity. Identify missing, incomplete, duplicated, insecure and non-functional features before implementing enhancements.
+
+Do not create unnecessary pages, duplicate functions, decorative dashboards, non-functional buttons, fabricated statistics or placeholder workflows presented as completed functionality.
+
+2. Core system architecture
+
+Develop a modular, multi-tenant platform consisting of:
+
+- Public website and customer acquisition engine.
+- Customer relationship management system.
+- Property marketplace.
+- Reverse property marketplace.
+- Organisation node management system.
+- Professional service marketplace.
+- Service orchestration engine.
+- Workflow automation engine.
+- Quotation and proposal management.
+- Appointment and scheduling system.
+- Property lifecycle management.
+- Customer communication system.
+- Financial management and transaction tracking.
+- Customer satisfaction management.
+- Marketing intelligence system.
+- Restricted strategic intelligence system.
+- Administration and governance system.
+
+Use the existing technology stack where appropriate. Prefer a modular monolith initially to minimise infrastructure costs and development complexity.
+
+3. Account types and access permissions
+
+Implement the following account types:
+
+- Super administrator.
+- System administrator.
+- Business operations manager.
+- Customer service coordinator.
+- Marketing manager.
+- Sales representative.
+- Finance officer.
+- Compliance officer.
+- Quality assurance officer.
+- Individual customer.
+- Corporate customer.
+- Property buyer.
+- Property seller.
+- Property owner.
+- Tenant.
+- Landlord.
+- Property investor.
+- Property developer.
+- Independent real estate agent.
+- Organisation administrator.
+- Organisation employee.
+- Attorney-at-law.
+- Notary.
+- Surveyor.
+- Valuer.
+- Architect.
+- Engineer.
+- Quantity surveyor.
+- Contractor.
+- Subcontractor.
+- Material supplier.
+- Maintenance provider.
+- Facility manager.
+- Moving service provider.
+- Insurance partner.
+- Financial institution representative.
+- Referral partner.
+- External auditor with authorised limited access.
+
+Allow individual users to hold multiple appropriate roles without creating duplicate accounts.
+
+Implement organisation-level, department-level, role-level, case-level, document-level and field-level permissions.
+
+4. Distributed organisation node network
+
+Develop the Affari Node Network, allowing independent organisations to register and operate through dedicated private workspaces.
+
+Each organisation node must support:
+
+- Organisation registration.
+- Business verification.
+- Professional qualification verification.
+- Business registration document submission.
+- Organisation profile.
+- Organisation administrator.
+- Employee management.
+- Department management.
+- Role and permission management.
+- Branch management.
+- Geographical service coverage.
+- Service catalogue.
+- Service pricing.
+- Private negotiated rates.
+- Operating hours.
+- Availability calendar.
+- Workload capacity.
+- Equipment and resource availability.
+- Service request acceptance or rejection.
+- Internal task allocation.
+- Quotation preparation.
+- Appointment management.
+- Customer communication.
+- Service delivery tracking.
+- Document management.
+- Completion evidence.
+- Invoice management.
+- Payment status.
+- Performance reporting.
+- Customer satisfaction monitoring.
+- Complaint management.
+- Agreement management.
+- Audit history.
+- Temporary suspension and deactivation.
+- Organisation data export subject to permissions.
+
+Each node must remain an independent business organisation. Enforce strict tenant isolation and prevent unauthorised cross-organisation access.
+
+5. Public website and customer experience
+
+Develop a professional, responsive, mobile-first website organised around customer intentions.
+
+The homepage should ask customers what they want to achieve rather than simply showing property advertisements.
+
+Provide the following primary customer journeys:
+
+- I want to buy a property.
+- I want to sell a property.
+- I want to rent a property.
+- I want to rent out my property.
+- I want to invest in real estate.
+- I want to find commercial space.
+- I want to build a property.
+- I want to renovate my property.
+- I want to manage my property.
+- I want to understand my property value.
+- I want to resolve a property-related problem.
+- I want to find a professional.
+- I want to relocate.
+- I want to generate income from unused property.
+- I want to explore property opportunities.
+
+Implement personalised service discovery, intelligent search, multilingual support for English, Sinhala and Tamil, accessibility, responsive navigation, customer onboarding and contextual help.
+
+Allow visitors to explore useful tools without unnecessarily requiring account registration.
+
+6. Customer intention and requirement identification engine
+
+Create an intelligent requirement identification interface that collects information progressively based on customer objectives.
+
+Capture relevant information including:
+
+- Customer objective.
+- Property type.
+- Preferred location.
+- Alternative locations.
+- Budget.
+- Available deposit.
+- Financing requirements.
+- Expected completion timeframe.
+- Property size.
+- Land extent.
+- Number of bedrooms.
+- Number of bathrooms.
+- Parking requirements.
+- Accessibility requirements.
+- Transportation requirements.
+- Educational institution preferences.
+- Healthcare accessibility.
+- Commercial requirements.
+- Utility requirements.
+- Renovation requirements.
+- Investment expectations.
+- Risk preferences.
+- Required professional services.
+- Existing property ownership.
+- Preferred communication channel.
+- Appointment availability.
+- Additional requirements.
+
+Allow customers to express their requirements through natural language, structured forms, voice input where supported and guided questionnaires.
+
+Generate a structured customer requirement profile and a recommended service roadmap.
+
+Do not infer sensitive personal characteristics or use discriminatory matching criteria.
+
+7. Property marketplace
+
+Support the registration, management, discovery and comparison of:
+
+- Residential houses.
+- Apartments.
+- Condominiums.
+- Residential land.
+- Agricultural land.
+- Commercial land.
+- Industrial land.
+- Commercial buildings.
+- Offices.
+- Retail shops.
+- Factories.
+- Warehouses.
+- Hotels.
+- Guesthouses.
+- Boarding houses.
+- Student accommodation.
+- Parking spaces.
+- Storage spaces.
+- Event spaces.
+- Shared workspaces.
+- Rooftop spaces.
+- Development projects.
+- Mixed-use properties.
+- Special-purpose properties.
+
+Property listing capabilities must include:
+
+- Property identification number.
+- Owner or authorised agent verification.
+- Listing authorisation.
+- Property description.
+- Detailed attributes.
+- Geographical coordinates.
+- Interactive maps.
+- Property photographs.
+- Video tours.
+- Floor plans.
+- Virtual tours.
+- Price history.
+- Availability status.
+- Ownership verification status.
+- Document readiness status.
+- Inspection status.
+- Property condition.
+- Utility availability.
+- Environmental risk information.
+- Accessibility information.
+- Neighbourhood information.
+- Property comparison.
+- Saved properties.
+- Customer enquiries.
+- Viewing appointments.
+- Offers and counteroffers.
+- Listing expiry.
+- Duplicate listing detection.
+- Suspicious listing reporting.
+- Listing moderation.
+- Property transaction history where lawfully available.
+
+Clearly distinguish owner-provided information from independently verified information.
+
+8. Reverse property marketplace
+
+Allow customers to publish structured property requirements instead of searching through existing listings.
+
+Property owners, authorised agents and developers should be able to respond with relevant opportunities.
+
+Implement:
+
+- Buyer requirement registration.
+- Tenant requirement registration.
+- Commercial space requests.
+- Investment requirement registration.
+- Anonymous demand summaries.
+- Requirement expiry.
+- Matching notifications.
+- Owner responses.
+- Agent responses.
+- Private off-market property matching.
+- Customer-controlled identity disclosure.
+- Offer comparison.
+- Requirement modification.
+- Demand aggregation.
+- Unfulfilled demand identification.
+- Location-specific demand analysis.
+- Property shortage identification.
+
+Protect individual customer identities and contact information until appropriate consent or engagement is established.
+
+9. Comprehensive service catalogue
+
+Build a configurable service catalogue covering the following categories.
+
+Property transaction services
+
+Property buying, selling, rental, leasing, tenant placement, buyer representation, seller representation, commercial brokerage, property marketing and transaction coordination.
+
+Legal services
+
+Independent legal consultations, title investigations, deed preparation, ownership verification, rental agreements, lease agreements, sale agreements, property transfers, power of attorney and legal document review.
+
+Legal services must be delivered by appropriately qualified independent professionals. Implement legal nodes only through arrangements reviewed for compliance with Sri Lankan professional conduct requirements.
+
+Do not implement paid legal referrals, automatic legal commission deductions or unrestricted administrator access to privileged documents.
+
+Professional property services
+
+Property valuation, land surveying, boundary verification, engineering inspections, structural assessments, architectural design, quantity surveying, feasibility studies, environmental assessments and project consultation.
+
+Construction and renovation services
+
+Building construction, extensions, aluminium fabrication, glass installations, steel fabrication, ceilings, painting, flooring, roofing, waterproofing, plumbing, electrical installations, carpentry, interior design, landscaping and commercial fit-outs.
+
+Property management services
+
+Rent collection coordination, tenant management, lease renewal, maintenance scheduling, property inspections, owner reporting, vacancy management, expense tracking and overseas owner support.
+
+Relocation services
+
+Packing, moving, transport, cleaning, furniture installation, utility coordination and relocation planning.
+
+Property marketing services
+
+Photography, videography, drone photography where permitted, virtual tours, floor plan preparation, digital advertising, listing preparation and property presentation.
+
+Commercial and industrial services
+
+Factory sourcing, warehouse sourcing, office relocation, retail location analysis, industrial property assessment, utility capacity assessment, commercial fit-outs and facility management.
+
+Financial and insurance coordination
+
+Financing information, mortgage referrals where permitted, affordability analysis, insurance coordination and investment scenario calculations.
+
+Do not represent Affari Bridge as a licensed financial, legal or insurance adviser unless the required authorisations are obtained.
+
+Allow administrators to create new service categories and service types without modifying application source code.
+
+10. Service orchestration engine
+
+Every customer requirement must be convertible into a unique service case.
+
+A service case should contain:
+
+- Case identification number.
+- Customer objective.
+- Customer requirements.
+- Associated properties.
+- Assigned service coordinator.
+- Required services.
+- Optional services.
+- Participating organisation nodes.
+- Service dependencies.
+- Tasks and subtasks.
+- Responsible persons.
+- Target completion dates.
+- Quotations.
+- Approved budgets.
+- Appointments.
+- Documents.
+- Communication history.
+- Service progress.
+- Risks and issues.
+- Quality verification requirements.
+- Customer approvals.
+- Completion evidence.
+- Satisfaction results.
+- Financial records.
+- Final service closure.
+
+Implement the following case lifecycle:
+
+New enquiry → Requirement assessment → Qualification → Service roadmap → Partner engagement → Quotation → Customer approval → Scheduling → Service execution → Quality verification → Customer acceptance → Financial reconciliation → Case closure → After-sales support.
+
+Support alternative paths including rejection, cancellation, rescheduling, disputes, service failure, partner replacement, rework and refunds where applicable.
+
+Never mark a service as completed merely because a partner submits a completion request.
+
+11. Dynamic workflow builder
+
+Develop an administrator-controlled workflow builder that allows authorised users to create reusable service workflows.
+
+Support:
+
+- Sequential tasks.
+- Parallel tasks.
+- Conditional branches.
+- Mandatory approvals.
+- Optional services.
+- Task dependencies.
+- Document requirements.
+- Qualification requirements.
+- Payment milestones.
+- Time limits.
+- Escalation rules.
+- Quality checkpoints.
+- Customer acceptance requirements.
+- Automated notifications.
+- Partner assignment rules.
+- Rework loops.
+- Cancellation rules.
+- Workflow versioning.
+- Workflow simulation and testing.
+
+Allow different services to be combined into personalised customer service packages.
+
+For example, purchasing an old house may require property matching, viewing, valuation, legal investigation, engineering inspection, negotiation, renovation and relocation.
+
+12. Intelligent matching engine
+
+Develop configurable matching algorithms for customers, properties, professional organisations and service providers.
+
+Evaluate relevant factors such as:
+
+- Requirement compatibility.
+- Geographical coverage.
+- Budget compatibility.
+- Professional qualifications.
+- Service availability.
+- Service capacity.
+- Historical reliability.
+- Completion performance.
+- Customer satisfaction.
+- Quotation competitiveness.
+- Response time.
+- Quality history.
+- Conflict-of-interest checks.
+- Mandatory compliance requirements.
+
+Use mandatory eligibility checks before weighted scoring.
+
+Provide understandable matching explanations to customers while protecting proprietary scoring weights and internal commercial intelligence.
+
+Allow authorised administrators to review and override recommendations with documented reasons.
+
+13. Quotation and service proposal management
+
+Implement:
+
+- Requests for quotations.
+- Multi-partner quotation requests.
+- Structured quotation templates.
+- Itemised quotations.
+- Labour and material breakdowns.
+- Professional fee breakdowns.
+- Government charges and taxes.
+- Optional service items.
+- Discounts.
+- Quotation revisions.
+- Quotation validity.
+- Alternative proposals.
+- Customer comparison tools.
+- Digital acceptance.
+- Scope confirmation.
+- Terms and conditions.
+- Variation orders.
+- Cancellation requests.
+- Payment milestones.
+- Approval history.
+- PDF quotation generation.
+
+Clearly disclose the service provider, professional fees, Affari Bridge fees and relevant third-party charges.
+
+14. Customer dashboard
+
+Provide each customer with a personalised dashboard containing:
+
+- Active service cases.
+- Personalised service roadmap.
+- Property recommendations.
+- Saved properties.
+- Property comparison.
+- Assigned service coordinator.
+- Upcoming appointments.
+- Service progress.
+- Outstanding tasks.
+- Required documents.
+- Received quotations.
+- Approved services.
+- Payments and invoices.
+- Secure messages.
+- Professional engagements.
+- Completed services.
+- Inspection reports.
+- Property passport.
+- Maintenance reminders.
+- Complaints and support requests.
+- Satisfaction surveys.
+- Account and privacy settings.
+
+The customer must understand what has been completed, what is currently happening, what happens next, who is responsible and what costs are involved.
+
+15. Digital property passport
+
+Create a permanent digital property workspace for authorised owners and users.
+
+Include:
+
+- Property profile.
+- Ownership-related documents.
+- Survey plans.
+- Building plans.
+- Property photographs.
+- Valuation history.
+- Inspection reports.
+- Construction history.
+- Renovation history.
+- Maintenance history.
+- Installed equipment.
+- Warranty information.
+- Utility information.
+- Insurance records.
+- Rental history.
+- Lease information.
+- Property expenses.
+- Property income.
+- Upcoming maintenance.
+- Document expiry reminders.
+- Property improvement recommendations.
+- Controlled document sharing.
+- Property history export.
+
+Clearly state that the property passport is not an official government ownership certificate or substitute for professional title verification.
+
+16. Customer acquisition and digital marketing engine
+
+Develop useful digital tools that naturally connect visitors with relevant services.
+
+Implement:
+
+- Property affordability calculator.
+- Mortgage repayment calculator.
+- Rental yield calculator.
+- Property investment simulator.
+- Rent-versus-buy calculator.
+- Renovation cost estimator.
+- Construction cost estimator.
+- Property value estimation tool.
+- Rental income estimator.
+- Property expense calculator.
+- Property comparison engine.
+- Dream home builder.
+- Commercial space requirement planner.
+- Land development feasibility planner.
+- Moving cost estimator.
+- Property maintenance planner.
+- Property document readiness checker.
+- Property condition questionnaire.
+- Vacant property opportunity analyser.
+- Neighbourhood comparison.
+- Property portfolio simulator.
+- First-home purchase roadmap.
+- Landlord readiness assessment.
+- Tenant readiness assessment.
+- Property selling readiness assessment.
+
+Provide genuinely useful results before requesting optional customer contact information.
+
+Clearly label estimates, assumptions, limitations and data freshness. Do not present automated estimates as certified professional valuations.
+
+17. Ethical gamification and engagement
+
+Develop interactive educational experiences including:
+
+- Guess the property price.
+- Build your dream home.
+- Property investment challenge.
+- Find the hidden property defect.
+- Design your ideal apartment.
+- Property knowledge quiz.
+- Renovation transformation challenge.
+- Neighbourhood discovery challenge.
+- Home affordability challenge.
+- Landlord management simulator.
+- Commercial location selection challenge.
+- Property negotiation simulator.
+- Sustainable home challenge.
+- Property maintenance challenge.
+- First-home ownership journey.
+
+Allow users to save their results and voluntarily request personalised assistance.
+
+Avoid deceptive rewards, fake scarcity, misleading claims, hidden charges, manipulative engagement mechanisms and unauthorised customer profiling.
+
+18. Confidential marketing strategy management
+
+Develop a restricted internal marketing intelligence module.
+
+Include:
+
+- Campaign management.
+- Campaign objectives.
+- Customer acquisition channels.
+- Audience segmentation.
+- Campaign source attribution.
+- Campaign expenditure.
+- Lead quality analysis.
+- Conversion analysis.
+- A/B testing.
+- Landing page performance.
+- Referral performance.
+- Organic search performance.
+- Customer acquisition cost.
+- Customer lifetime value.
+- Revenue attribution.
+- Campaign profitability.
+- Competitor observation register.
+- Market opportunity register.
+- Unfulfilled demand analysis.
+- Marketing experiment history.
+- Strategic campaign scheduling.
+- Confidential strategy documents.
+
+Publicly communicate customer benefits without exposing confidential acquisition mechanisms, scoring models, negotiated partner rates or strategic expansion plans.
+
+Do not conceal material fees, conflicts of interest or information necessary for informed customer decisions.
+
+19. Customer relationship management
+
+Develop a comprehensive CRM supporting:
+
+- Visitor-to-lead conversion.
+- Lead registration.
+- Lead qualification.
+- Customer profiles.
+- Customer requirements.
+- Communication history.
+- Follow-up scheduling.
+- Sales pipeline.
+- Lead assignment.
+- Opportunity management.
+- Lost opportunity analysis.
+- Customer segmentation.
+- Customer consent.
+- Customer preferences.
+- Customer lifecycle history.
+- Service recommendations.
+- Referral management.
+- Customer retention.
+- Dormant customer reactivation where consent permits.
+- Customer relationship ownership.
+- Sales performance analysis.
+
+Track the full journey from initial discovery to successful service closure and repeat business.
+
+20. Communication and notification system
+
+Implement secure communication through:
+
+- In-platform messaging.
+- Email.
+- Approved WhatsApp Business integration.
+- SMS where necessary.
+- Push notifications.
+- Appointment reminders.
+- Quotation notifications.
+- Document request notifications.
+- Task reminders.
+- Payment reminders.
+- Service progress updates.
+- Complaint notifications.
+- Maintenance reminders.
+- Lease renewal reminders.
+- Customer satisfaction requests.
+
+Support communication preferences, consent management, unsubscribe functionality, notification templates, multilingual messages and delivery status tracking.
+
+Do not send confidential legal documents through insecure notification channels.
+
+21. AI assistant and intelligent automation
+
+Develop a customer-facing AI assistant capable of:
+
+- Understanding customer objectives.
+- Explaining available services.
+- Guiding customers through property discovery.
+- Collecting structured requirements.
+- Recommending appropriate service categories.
+- Explaining service workflows.
+- Assisting with appointment requests.
+- Explaining quotation structures.
+- Identifying missing information.
+- Providing general property education.
+- Providing case status updates.
+- Escalating complex enquiries to human coordinators.
+
+Develop an internal AI assistant capable of:
+
+- Summarising customer requirements.
+- Suggesting service workflows.
+- Identifying incomplete cases.
+- Detecting delayed tasks.
+- Identifying potential operational risks.
+- Summarising customer feedback.
+- Analysing service failures.
+- Suggesting process improvements.
+- Supporting market research.
+- Preparing draft reports.
+- Supporting administrative work.
+
+AI-generated recommendations must be distinguishable from verified professional advice. Require human approval for high-impact decisions, financial commitments, professional conclusions and service closure.
+
+Prevent AI systems from accessing unauthorised organisation data or privileged professional communications.
+
+22. Appointment and resource management
+
+Implement:
+
+- Property viewing schedules.
+- Professional consultations.
+- Site inspections.
+- Customer meetings.
+- Contractor visits.
+- Service appointments.
+- Organisation calendars.
+- Employee availability.
+- Resource availability.
+- Appointment confirmation.
+- Rescheduling.
+- Cancellation.
+- Conflict detection.
+- Travel time considerations.
+- Appointment reminders.
+- Attendance confirmation.
+- Missed appointment reporting.
+- Appointment feedback.
+
+Prevent double bookings and provide alternative available appointment options.
+
+23. Financial management
+
+Develop financial capabilities covering:
+
+- Brokerage income.
+- Administrative service income.
+- Property management income.
+- Marketing service income.
+- Approved commercial commissions.
+- Subscription income.
+- Service coordination income.
+- Direct operating expenses.
+- Marketing expenses.
+- Partner-related costs.
+- Customer invoices.
+- Payment status.
+- Receipts.
+- Refunds.
+- Credit notes.
+- Accounts receivable.
+- Accounts payable.
+- Transaction reconciliation.
+- Revenue recognition.
+- Tax categorisation.
+- Profitability by customer.
+- Profitability by service.
+- Profitability by organisation.
+- Cash-flow monitoring.
+- Financial reports.
+- Accounting exports.
+
+Initially support direct payments between customers and independent service providers where appropriate.
+
+Do not implement escrow, customer deposit custody or third-party fund management until the necessary legal, financial and regulatory controls are established.
+
+24. Quality assurance and customer satisfaction
+
+Develop a quality management system that evaluates the complete customer experience.
+
+Measure:
+
+- Initial response time.
+- Requirement understanding.
+- Communication quality.
+- Professional behaviour.
+- Service accuracy.
+- Service reliability.
+- Price transparency.
+- Timeliness.
+- Service quality.
+- Problem resolution.
+- Customer effort.
+- Customer satisfaction.
+- Customer loyalty.
+- Referral willingness.
+
+Implement service-specific quality checklists, completion evidence, customer acceptance, defect reporting, corrective actions, rework, escalation, root-cause analysis and partner performance improvement.
+
+Calculate customer satisfaction scores, customer effort scores and Net Promoter Score using appropriate methodologies.
+
+Do not fabricate reviews, suppress legitimate negative feedback or pressure customers to provide positive ratings.
+
+25. First 20 customers execution dashboard
+
+Create a dedicated founder dashboard to track the first 20 paying customers from acquisition to successful service closure.
+
+For each customer, track:
+
+- Customer identification number.
+- Acquisition source.
+- Initial enquiry date.
+- Customer objective.
+- Qualification status.
+- Assigned coordinator.
+- Estimated opportunity value.
+- Service proposal status.
+- Customer acceptance.
+- Assigned partner nodes.
+- Service execution status.
+- Target completion date.
+- Actual completion date.
+- Revenue.
+- Direct costs.
+- Contribution margin.
+- Outstanding issues.
+- Customer acceptance.
+- Customer satisfaction score.
+- Complaint status.
+- Referral opportunity.
+- After-sales follow-up.
+- Final case closure.
+
+Set configurable initial performance targets of 20 paying customers, 20 successfully closed cases, average satisfaction of at least 4.7 out of 5 and zero unresolved material complaints.
+
+Report actual performance honestly, including unsuccessful cases and customers who do not respond to surveys.
+
+26. Founder business execution management
+
+Develop an internal business execution workspace covering:
+
+- Business objectives.
+- Strategic initiatives.
+- Daily tasks.
+- Weekly activities.
+- Monthly milestones.
+- System development tasks.
+- Partner recruitment.
+- Customer acquisition.
+- Property sourcing.
+- Research activities.
+- Compliance activities.
+- Financial objectives.
+- Risk management.
+- Business development.
+- Marketing activities.
+- Quality improvement.
+- Employee responsibilities.
+- Task dependencies.
+- Priorities.
+- Deadlines.
+- Evidence of completion.
+- Progress monitoring.
+
+Provide Kanban boards, calendars, task lists, milestone dashboards, recurring tasks and weekly business reviews.
+
+Connect operational tasks with actual business outcomes rather than measuring success solely through completed software features.
+
+27. Research and strategic development centre
+
+Develop a restricted research management module covering:
+
+- Market demand.
+- Customer behaviour.
+- Property market structure.
+- Competitor analysis.
+- Property pricing.
+- Rental trends.
+- Professional service pricing.
+- Industry inefficiencies.
+- Customer complaints.
+- Legal and regulatory developments.
+- Construction technologies.
+- Urban development.
+- Infrastructure development.
+- Population changes.
+- Migration patterns.
+- Environmental risks.
+- Climate resilience.
+- Smart buildings.
+- Artificial intelligence.
+- Robotics.
+- Digital twins.
+- Building information modelling.
+- Sustainable construction.
+- Energy management.
+- Future mobility.
+- Future housing models.
+- Future commercial property requirements.
+- Emerging business models.
+
+Allow researchers to record sources, publication dates, evidence quality, assumptions, hypotheses, research findings, opportunity assessments and recommended system enhancements.
+
+Create strategic planning horizons for 2026–2030, 2031–2040, 2041–2050, 2051–2060 and 2061–2076.
+
+Treat long-term developments as scenarios rather than guaranteed predictions.
+
+28. Opportunity discovery engine
+
+Develop an internal opportunity register capable of identifying:
+
+- Unfulfilled customer requirements.
+- Unsold properties.
+- Vacant buildings.
+- Underutilised commercial spaces.
+- Unused industrial capacity.
+- Property renovation opportunities.
+- Rental supply shortages.
+- Student accommodation shortages.
+- Commercial relocation requirements.
+- Emerging geographical demand.
+- Property management opportunities.
+- Overseas property owner requirements.
+- Development opportunities.
+- Maintenance service shortages.
+- Professional service gaps.
+- High-friction transaction processes.
+- Customer complaints.
+- Cross-service opportunities.
+
+Calculate configurable opportunity scores based on demand, feasibility, available resources, expected contribution margin, execution complexity, customer value and risk.
+
+Use only lawfully obtained information.
+
+29. Business intelligence dashboards
+
+Create role-specific dashboards covering:
+
+- Total customers.
+- Active service cases.
+- Completed service cases.
+- Customer acquisition funnel.
+- Lead conversion rates.
+- Property inventory.
+- Property demand.
+- Unfulfilled requirements.
+- Partner network growth.
+- Partner utilisation.
+- Partner response time.
+- Service completion time.
+- Service failure rates.
+- Revenue.
+- Expenses.
+- Contribution margins.
+- Cash flow.
+- Marketing performance.
+- Customer satisfaction.
+- Customer retention.
+- Complaint resolution.
+- Geographical opportunities.
+- Service profitability.
+- Operational bottlenecks.
+- Compliance exceptions.
+
+Support filtering, drill-down analysis, date ranges, comparisons, authorised exports and configurable performance targets.
+
+Every dashboard must use actual database records rather than hardcoded values.
+
+30. Administration and configuration
+
+Allow authorised administrators to configure:
+
+- Service categories.
+- Property categories.
+- Property attributes.
+- Organisation types.
+- User roles.
+- Permissions.
+- Service workflows.
+- Matching weights.
+- Pricing structures.
+- Quality standards.
+- Notification templates.
+- Document requirements.
+- Verification procedures.
+- Business regions.
+- Currencies.
+- Languages.
+- Taxes.
+- Customer satisfaction targets.
+- Escalation rules.
+- Marketing campaigns.
+- Feature flags.
+- Subscription plans.
+- Commercial agreements.
+- Data retention rules.
+- System maintenance settings.
+
+Avoid requiring source code modifications for ordinary business configuration changes.
+
+31. Security, privacy and compliance
+
+Implement:
+
+- Secure authentication.
+- Multi-factor authentication.
+- Role-based access control.
+- Tenant isolation.
+- PostgreSQL row-level security where appropriate.
+- Server-side authorisation.
+- Encryption in transit and at rest.
+- Secure document storage.
+- Expiring document access links.
+- Session management.
+- Login attempt protection.
+- Rate limiting.
+- Input validation.
+- Malware scanning for uploads.
+- Audit logging.
+- Data access monitoring.
+- Backup and recovery.
+- Data retention controls.
+- Customer consent records.
+- Data export and deletion procedures.
+- Incident response procedures.
+- Organisation access revocation.
+- Employee offboarding.
+- Confidential information classification.
+- Conflict-of-interest management.
+- Professional confidentiality protection.
+- Secure API key management.
+
+Review applicable Sri Lankan personal data protection, consumer protection, real estate, professional conduct, taxation, anti-money-laundering and financial transaction requirements before enabling regulated functionality.
+
+Do not expose internal algorithms, private commercial agreements, API secrets or confidential strategic data through frontend code or public API responses.
+
+32. Website pages
+
+Create or enhance the following public pages:
+
+Home, About Us, Buy Property, Sell Property, Rent Property, Rent Out Property, Commercial Properties, Industrial Properties, Land, Investment Opportunities, Property Management, Professional Services, Construction and Renovation, Relocation, Property Tools, Property Education, Neighbourhood Explorer, Customer Requirements, Partner Network, Become a Partner, Help Centre, Contact, Frequently Asked Questions, Privacy Policy, Terms and Conditions, Service Policies, Complaint Procedure and Account Authentication.
+
+Create private customer, partner, professional, employee, administrator and founder workspaces with appropriate navigation and permissions.
+
+33. Database and API development
+
+Design a normalised PostgreSQL database covering all implemented modules.
+
+Include entities for users, organisations, organisation members, roles, permissions, professional credentials, customers, requirements, properties, property attributes, listings, property matches, services, service cases, workflow templates, workflow instances, tasks, dependencies, quotations, appointments, documents, document permissions, messages, invoices, payments, agreements, reviews, complaints, notifications, campaigns, leads, research records, opportunities, risks, audit logs and consent records.
+
+Define primary keys, foreign keys, indexes, unique constraints, validation rules, tenant boundaries, status transitions and deletion policies.
+
+Develop documented REST APIs with authentication, authorisation, pagination, filtering, validation, consistent error handling, idempotency where required and version management.
+
+Provide database migrations that preserve existing production data.
+
+34. Infrastructure and operating cost optimisation
+
+Design the initial infrastructure for a founder with limited capital.
+
+Use a cost-efficient deployment model supporting:
+
+- Single application deployment.
+- Modular backend.
+- PostgreSQL database.
+- Private object storage.
+- Reverse proxy.
+- HTTPS.
+- Automated deployment.
+- Automated backups.
+- Error monitoring.
+- Application logs.
+- Uptime monitoring.
+- Development and production environment separation.
+- Infrastructure cost monitoring.
+
+Avoid premature microservices, unnecessary paid integrations, expensive AI processing, dedicated servers for every organisation and complex infrastructure before customer demand justifies them.
+
+Implement scalable architecture that can be expanded when actual business volume increases.
+
+35. Testing and acceptance criteria
+
+For every implemented feature, provide:
+
+- Functional requirements.
+- User stories.
+- Acceptance criteria.
+- Database changes.
+- API contracts.
+- Frontend implementation.
+- Permission requirements.
+- Validation rules.
+- Error states.
+- Loading states.
+- Empty states.
+- Unit tests.
+- Integration tests.
+- End-to-end tests.
+- Security tests.
+- Tenant isolation tests.
+- Mobile responsiveness tests.
+- Accessibility checks.
+- Performance checks.
+
+Verify complete customer journeys rather than testing isolated interface components only.
+
+A feature is not complete unless its frontend, backend, database, permissions, validation and actual workflow function together.
+
+36. Development priorities
+
+Phase 1: Existing system audit, authentication, customer accounts, organisation nodes, property marketplace, customer requirements, CRM and service case management.
+
+Phase 2: Partner onboarding, service catalogue, quotations, appointments, messaging, customer dashboard and quality management.
+
+Phase 3: Customer acquisition tools, reverse marketplace, marketing attribution, founder dashboard and first 20 customer tracking.
+
+Phase 4: Property passports, property management, recurring services, financial reporting and workflow automation.
+
+Phase 5: AI assistance, intelligent matching, research management, opportunity discovery and advanced business intelligence.
+
+Phase 6: Enterprise integrations, advanced partner infrastructure, geographical expansion and future technology capabilities.
+
+Prioritise features that directly support acquiring and successfully serving the first 20 customers.
+
+37. Required development outputs
+
+Before implementing major enhancements, produce:
+
+1. Existing system audit.
+2. Feature gap analysis.
+3. Prioritised product backlog.
+4. System architecture.
+5. Module dependency map.
+6. Database entity relationship diagram.
+7. Database migration plan.
+8. API specification.
+9. User role and permission matrix.
+10. Website sitemap.
+11. Customer journey maps.
+12. Service workflow diagrams.
+13. Organisation node architecture.
+14. Security and compliance assessment.
+15. Development roadmap.
+16. Testing strategy.
+17. Deployment strategy.
+18. Estimated infrastructure costs.
+19. Implementation progress register.
+20. Final acceptance checklist.
+
+Then implement the approved priorities incrementally.
+
+Do not simply describe the requested features. Develop working functionality, integrate it with the existing platform, test it and report what has actually been completed.
+
+Document any incomplete features, technical blockers, regulatory dependencies and assumptions.
+
+The ultimate objective is to establish Affari Bridge as a trusted, intelligent, customer-centric real estate service ecosystem that can acquire customers, coordinate independent professional resources, deliver complete services, achieve high customer satisfaction and generate sustainable revenue with minimal initial capital.
