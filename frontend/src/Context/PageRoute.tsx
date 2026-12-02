@@ -58,6 +58,14 @@ const PoliciesAndHelpPage = lazy(() => import("../pages/affari/PoliciesAndHelpPa
 const LocationLandingPage = lazy(() => import("../pages/affari/LocationLandingPage"));
 const AffariFounderAdmin = lazy(() => import("../pages/Adminpages/AffariFounderAdmin"));
 const LocationsAdmin = lazy(() => import("../pages/Adminpages/LocationsAdmin"));
+const IamLoginPage = lazy(() => import("../pages/iam/IamLoginPage"));
+const IamRegisterPage = lazy(() => import("../pages/iam/IamRegisterPage"));
+const IamVerificationPage = lazy(() => import("../pages/iam/IamVerificationPage"));
+const IamPasswordResetPage = lazy(() => import("../pages/iam/IamPasswordResetPage"));
+const IamProfilePage = lazy(() => import("../pages/iam/IamProfilePage"));
+const IamSecurityPage = lazy(() => import("../pages/iam/IamSecurityPage"));
+const IamDocumentsPage = lazy(() => import("../pages/iam/IamDocumentsPage"));
+const IamCenterAdmin = lazy(() => import("../pages/Adminpages/IamCenterAdmin"));
 
 function RouteFallback() {
   return (
@@ -156,6 +164,15 @@ function MainContent() {
                 <Route path="/BlogsAdmin" element={<RequireAdminRoute><BlogsAdmin /></RequireAdminRoute>} />
                 <Route path="/ChatbotAdmin" element={<RequireAdminRoute><ChatbotAdmin /></RequireAdminRoute>} />
                 <Route path="/AdminSecurity" element={<RequireAdminRoute><AdminSecurityAudit /></RequireAdminRoute>} />
+                <Route path="/iam/login" element={<IamLoginPage />} />
+                <Route path="/iam/register" element={<IamRegisterPage />} />
+                <Route path="/iam/verify" element={<IamVerificationPage />} />
+                <Route path="/iam/reset-password" element={<IamPasswordResetPage />} />
+                <Route path="/iam/profile" element={<RequireAuthRoute><IamProfilePage /></RequireAuthRoute>} />
+                <Route path="/iam/security" element={<RequireAuthRoute><IamSecurityPage /></RequireAuthRoute>} />
+                <Route path="/iam/documents" element={<RequireAuthRoute><IamDocumentsPage /></RequireAuthRoute>} />
+                <Route path="/admin/iam" element={<RequireAdminRoute><IamCenterAdmin /></RequireAdminRoute>} />
+                <Route path="/AdminIAM" element={<RequireAdminRoute><IamCenterAdmin /></RequireAdminRoute>} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>

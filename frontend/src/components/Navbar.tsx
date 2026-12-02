@@ -43,6 +43,8 @@ import {
   FileTextOutlined,
   CalendarOutlined,
   CompassOutlined,
+  LockOutlined,
+  SafetyCertificateOutlined,
 } from "@ant-design/icons";
 import AffariLogo from "./AffariLogo";
 import styles from "../cssModules/Navbar.module.css";
@@ -221,8 +223,32 @@ export default function Navbar() {
       label: "Edit Profile Details",
       onClick: () => navigate("/profile?tab=settings"),
     },
+    {
+      key: "iam-profile",
+      icon: <UserOutlined />,
+      label: "IAM Identity & Roles",
+      onClick: () => navigate("/iam/profile"),
+    },
+    {
+      key: "iam-security",
+      icon: <LockOutlined />,
+      label: "2FA Security & Sessions",
+      onClick: () => navigate("/iam/security"),
+    },
+    {
+      key: "iam-documents",
+      icon: <FileTextOutlined />,
+      label: "Identity Documents & KYC",
+      onClick: () => navigate("/iam/documents"),
+    },
     ...(user?.role === "admin"
       ? [
+          {
+            key: "admin-iam",
+            icon: <SafetyCertificateOutlined />,
+            label: "IAM Center (RBAC & Approvals)",
+            onClick: () => navigate("/admin/iam"),
+          },
           {
             key: "affari-founder",
             icon: <CompassOutlined />,

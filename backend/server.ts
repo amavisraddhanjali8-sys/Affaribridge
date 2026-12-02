@@ -7,6 +7,7 @@ import fs from "fs";
 import { fileURLToPath } from "url";
 import multer from "multer";
 import affariRoutes from "./routes/affariRoutes.ts";
+import iamRoutes from "./routes/iamRoutes.ts";
 import {
   DEFAULT_ABOUT_SECTIONS,
   DEFAULT_CLIENTS,
@@ -6144,6 +6145,8 @@ app.delete("/api/home-featured-products/accessories/:id", requireAdminOrStaff, a
 });
 
 app.use("/api/affari", affariRoutes);
+app.use("/api/v1", iamRoutes);
+app.use("/api", iamRoutes);
 
 app.use("/api", (_req: Request, res: Response) => {
   return res.status(404).json({ message: "API endpoint not found." });

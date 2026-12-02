@@ -1536,6 +1536,391 @@ export const chatbotConfigHistoryRelations = relations(chatbotConfigHistory, ({ 
 }));
 
 // ============================================================================
+// IAM TABLES: ROLES, PERMISSIONS, MULTI-ROLE RBAC, ORGS, SESSIONS & SECURITY
+// ============================================================================
+
+export const userProfiles = pgTable(
+  "user_profiles",
+  {
+    id: serial("id").primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" })
+      .unique(),
+    firstName: text("first_name").default(""),
+    lastName: text("last_name").default(""),
+    displayName: text("display_name").default(""),
+    bio: text("bio").default(""),
+    companyName: text("company_name").default(""),
+    jobTitle: text("job_title").default(""),
+    licenseNumber: text("license_number").default(""),
+    taxId: text("tax_id").default(""),
+    addressLine1: text("address_line1").default(""),
+    addressLine2: text("address_line2").default(""),
+    city: text("city").default(""),
+    stateProvince: text("state_province").default(""),
+    postalCode: text("postal_code").default(""),
+    country: text("country").default("Sri Lanka"),
+    preferences: jsonb("preferences").$type<Record<string, unknown>>().notNull().default({}),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("idx_user_profiles_user_id").on(table.userId)]
+);
+
+export const roles = pgTable(
+  "roles",
+  {
+    id: serial("id").primaryKey(),
+    key: text("key").notNull().unique(), // e.g. 'super_admin', 'real_estate_agent'
+    name: text("name").notNull(),
+    description: text("description").default(""),
+    category: text("category").notNull().default("Commercial"),
+    isSystem: boolean("is_system").notNull().default(false),
+    isPublic: boolean("is_public").notNull().default(true),
+    requiresApproval: boolean("requires_approval").notNull().default(false),
+    requiresIdentityVerification: boolean("requires_identity_verification").notNull().default(false),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("idx_roles_key").on(table.key)]
+);
+
+export const permissions = pgTable(
+  "permissions",
+  {
+    id: serial("id").primaryKey(),
+    key: text("key").notNull().unique(), // e.g. 'users:read', 'properties:create'
+    name: text("name").notNull(),
+    description: text("description").default(""),
+    resource: text("resource").notNull(),
+    action: text("action").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("idx_permissions_key").on(table.key), index("idx_permissions_resource").on(table.resource)]
+);
+
+export const userRoles = pgTable(
+  "user_roles",
+  {
+    id: serial("id").primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    roleId: integer("role_id")
+      .notNull()
+      .references(() => roles.id, { onDelete: "cascade" }),
+    status: text("status").notNull().default("PENDING"), // 'PENDING' | 'APPROVED' | 'REJECTED' | 'REVOKED'
+    isPrimary: boolean("is_primary").notNull().default(false),
+    requestedAt: timestamp("requested_at", { withTimezone: true }).notNull().defaultNow(),
+    approvedAt: timestamp("approved_at", { withTimezone: true }),
+    approvedByUserId: integer("approved_by_user_id").references(() => users.id, { onDelete: "set null" }),
+    notes: text("notes").default(""),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("idx_user_roles_user").on(table.userId),
+    index("idx_user_roles_role").on(table.roleId),
+    index("idx_user_roles_status").on(table.status),
+  ]
+);
+
+export const rolePermissions = pgTable(
+  "role_permissions",
+  {
+    id: serial("id").primaryKey(),
+    roleId: integer("role_id")
+      .notNull()
+      .references(() => roles.id, { onDelete: "cascade" }),
+    permissionId: integer("permission_id")
+      .notNull()
+      .references(() => permissions.id, { onDelete: "cascade" }),
+    grantedAt: timestamp("granted_at", { withTimezone: true }).notNull().defaultNow(),
+    grantedByUserId: integer("granted_by_user_id").references(() => users.id, { onDelete: "set null" }),
+  },
+  (table) => [
+    index("idx_role_perms_role").on(table.roleId),
+    index("idx_role_perms_perm").on(table.permissionId),
+  ]
+);
+
+export const organizations = pgTable(
+  "organizations",
+  {
+    id: serial("id").primaryKey(),
+    name: text("name").notNull(),
+    slug: text("slug").notNull().unique(),
+    legalName: text("legal_name").default(""),
+    businessRegistrationNumber: text("business_registration_number").default(""),
+    industryType: text("industry_type").default("Real Estate"),
+    email: text("email").default(""),
+    phone: text("phone").default(""),
+    website: text("website").default(""),
+    address: text("address").default(""),
+    status: text("status").notNull().default("ACTIVE"), // 'ACTIVE' | 'PENDING_VERIFICATION' | 'SUSPENDED'
+    ownerUserId: integer("owner_user_id").references(() => users.id, { onDelete: "set null" }),
+    metadata: jsonb("metadata").$type<Record<string, unknown>>().notNull().default({}),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("idx_orgs_slug").on(table.slug), index("idx_orgs_owner").on(table.ownerUserId)]
+);
+
+export const organizationMembers = pgTable(
+  "organization_members",
+  {
+    id: serial("id").primaryKey(),
+    organizationId: integer("organization_id")
+      .notNull()
+      .references(() => organizations.id, { onDelete: "cascade" }),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    roleInOrg: text("role_in_org").notNull().default("MEMBER"), // 'OWNER' | 'ADMIN' | 'MEMBER' | 'EXTERNAL_COLLABORATOR'
+    status: text("status").notNull().default("ACTIVE"), // 'ACTIVE' | 'INVITED' | 'REMOVED'
+    joinedAt: timestamp("joined_at", { withTimezone: true }).notNull().defaultNow(),
+    invitedByUserId: integer("invited_by_user_id").references(() => users.id, { onDelete: "set null" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("idx_org_members_org").on(table.organizationId),
+    index("idx_org_members_user").on(table.userId),
+  ]
+);
+
+export const sessions = pgTable(
+  "sessions",
+  {
+    id: serial("id").primaryKey(),
+    sessionTokenHash: text("session_token_hash").notNull().unique(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    activeRoleId: integer("active_role_id").references(() => roles.id, { onDelete: "set null" }),
+    mfaVerified: boolean("mfa_verified").notNull().default(false),
+    ipAddress: text("ip_address").default(""),
+    userAgent: text("user_agent").default(""),
+    deviceLabel: text("device_label").default("Browser"),
+    lastActivityAt: timestamp("last_activity_at", { withTimezone: true }).notNull().defaultNow(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    revokedAt: timestamp("revoked_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("idx_sessions_user").on(table.userId),
+    index("idx_sessions_token").on(table.sessionTokenHash),
+    index("idx_sessions_expires").on(table.expiresAt),
+  ]
+);
+
+export const refreshTokens = pgTable(
+  "refresh_tokens",
+  {
+    id: serial("id").primaryKey(),
+    tokenHash: text("token_hash").notNull().unique(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    sessionId: integer("session_id").references(() => sessions.id, { onDelete: "cascade" }),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    revokedAt: timestamp("revoked_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("idx_refresh_tokens_user").on(table.userId),
+    index("idx_refresh_tokens_hash").on(table.tokenHash),
+  ]
+);
+
+export const verificationTokens = pgTable(
+  "verification_tokens",
+  {
+    id: serial("id").primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    tokenType: text("token_type").notNull(), // 'EMAIL_VERIFY' | 'PHONE_SMS_CODE' | 'MAGIC_LINK'
+    tokenHash: text("token_hash").notNull().unique(),
+    targetValue: text("target_value").notNull(),
+    attempts: integer("attempts").notNull().default(0),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    consumedAt: timestamp("consumed_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("idx_verify_tokens_user").on(table.userId),
+    index("idx_verify_tokens_hash").on(table.tokenHash),
+    index("idx_verify_tokens_type").on(table.tokenType),
+  ]
+);
+
+export const passwordResetTokens = pgTable(
+  "password_reset_tokens",
+  {
+    id: serial("id").primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    tokenHash: text("token_hash").notNull().unique(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    consumedAt: timestamp("consumed_at", { withTimezone: true }),
+    ipAddress: text("ip_address").default(""),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("idx_pwd_reset_user").on(table.userId),
+    index("idx_pwd_reset_hash").on(table.tokenHash),
+  ]
+);
+
+export const mfaMethods = pgTable(
+  "mfa_methods",
+  {
+    id: serial("id").primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    type: text("type").notNull().default("TOTP"), // 'TOTP' | 'SMS' | 'EMAIL_OTP' | 'BACKUP_CODES'
+    secretEncrypted: text("secret_encrypted").notNull(),
+    recoveryCodesEncrypted: jsonb("recovery_codes_encrypted").$type<string[]>().default([]),
+    isPrimary: boolean("is_primary").notNull().default(true),
+    confirmedAt: timestamp("confirmed_at", { withTimezone: true }),
+    lastUsedAt: timestamp("last_used_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("idx_mfa_methods_user").on(table.userId)]
+);
+
+export const loginAttempts = pgTable(
+  "login_attempts",
+  {
+    id: serial("id").primaryKey(),
+    identifier: text("identifier").notNull(),
+    userId: integer("user_id").references(() => users.id, { onDelete: "set null" }),
+    ipAddress: text("ip_address").default(""),
+    userAgent: text("user_agent").default(""),
+    status: text("status").notNull(), // 'SUCCESS' | 'INVALID_CREDENTIALS' | 'LOCKED' | 'MFA_REQUIRED' | 'SUSPENDED' | 'BLOCKED'
+    reason: text("reason").default(""),
+    attemptedAt: timestamp("attempted_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("idx_login_attempts_ident").on(table.identifier),
+    index("idx_login_attempts_ip").on(table.ipAddress),
+    index("idx_login_attempts_date").on(table.attemptedAt),
+  ]
+);
+
+export const trustedDevices = pgTable(
+  "trusted_devices",
+  {
+    id: serial("id").primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    deviceFingerprint: text("device_fingerprint").notNull(),
+    deviceName: text("device_name").notNull(),
+    browser: text("browser").default(""),
+    operatingSystem: text("operating_system").default(""),
+    lastIp: text("last_ip").default(""),
+    isTrusted: boolean("is_trusted").notNull().default(true),
+    trustedUntil: timestamp("trusted_until", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("idx_trusted_devices_user").on(table.userId),
+    index("idx_trusted_devices_fp").on(table.deviceFingerprint),
+  ]
+);
+
+export const identityDocuments = pgTable(
+  "identity_documents",
+  {
+    id: serial("id").primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    documentType: text("document_type").notNull(), // 'NATIONAL_ID' | 'PASSPORT' | 'DRIVING_LICENSE' | 'BAR_LICENSE' | etc.
+    documentNumber: text("document_number").default(""),
+    documentUrl: text("document_url").notNull(),
+    fileName: text("file_name").default(""),
+    status: text("status").notNull().default("PENDING"), // 'PENDING' | 'APPROVED' | 'REJECTED'
+    reviewedByUserId: integer("reviewed_by_user_id").references(() => users.id, { onDelete: "set null" }),
+    reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
+    rejectionReason: text("rejection_reason").default(""),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("idx_identity_docs_user").on(table.userId),
+    index("idx_identity_docs_status").on(table.status),
+  ]
+);
+
+export const accountReviews = pgTable(
+  "account_reviews",
+  {
+    id: serial("id").primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    reviewerUserId: integer("reviewer_user_id").references(() => users.id, { onDelete: "set null" }),
+    reviewType: text("review_type").notNull(), // 'REGISTRATION_APPROVAL' | 'ROLE_REQUEST_APPROVAL' | 'IDENTITY_VERIFICATION' | 'COMPLIANCE_AUDIT' | 'PERIODIC_ACCESS_REVIEW'
+    targetRoleId: integer("target_role_id").references(() => roles.id, { onDelete: "set null" }),
+    decision: text("decision").notNull(), // 'APPROVED' | 'REJECTED' | 'REQUEST_INFO' | 'REVOKED'
+    notes: text("notes").default(""),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("idx_account_reviews_user").on(table.userId),
+    index("idx_account_reviews_type").on(table.reviewType),
+  ]
+);
+
+export const accountRestrictions = pgTable(
+  "account_restrictions",
+  {
+    id: serial("id").primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    restrictedByUserId: integer("restricted_by_user_id").references(() => users.id, { onDelete: "set null" }),
+    type: text("type").notNull(), // 'SUSPENSION' | 'TRANSACTION_LOCK' | 'MFA_REQUIRED' | 'IP_RESTRICTION'
+    reason: text("reason").notNull(),
+    isActive: boolean("is_active").notNull().default(true),
+    liftedAt: timestamp("lifted_at", { withTimezone: true }),
+    liftedByUserId: integer("lifted_by_user_id").references(() => users.id, { onDelete: "set null" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("idx_account_rest_user").on(table.userId),
+    index("idx_account_rest_active").on(table.isActive),
+  ]
+);
+
+export const consentRecords = pgTable(
+  "consent_records",
+  {
+    id: serial("id").primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    consentType: text("consent_type").notNull(), // 'TERMS_OF_SERVICE' | 'PRIVACY_POLICY' | 'MARKETING_COMMUNICATIONS' | 'IDENTITY_DATA_PROCESSING'
+    version: text("version").notNull().default("1.0"),
+    agreed: boolean("agreed").notNull().default(true),
+    ipAddress: text("ip_address").default(""),
+    userAgent: text("user_agent").default(""),
+    recordedAt: timestamp("recorded_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("idx_consent_records_user").on(table.userId),
+    index("idx_consent_records_type").on(table.consentType),
+  ]
+);
+
+// ============================================================================
 // EXPORTED TYPES
 // ============================================================================
 export type UserRow = typeof users.$inferSelect;
@@ -1566,3 +1951,23 @@ export type ChatbotLeadRow = typeof chatbotLeads.$inferSelect;
 export type ChatbotAiCacheRow = typeof chatbotAiCache.$inferSelect;
 export type ChatbotAiUsageRow = typeof chatbotAiUsage.$inferSelect;
 export type ChatbotConfigHistoryRow = typeof chatbotConfigHistory.$inferSelect;
+
+export type UserProfileRow = typeof userProfiles.$inferSelect;
+export type RoleRow = typeof roles.$inferSelect;
+export type PermissionRow = typeof permissions.$inferSelect;
+export type UserRoleRow = typeof userRoles.$inferSelect;
+export type RolePermissionRow = typeof rolePermissions.$inferSelect;
+export type OrganizationRow = typeof organizations.$inferSelect;
+export type OrganizationMemberRow = typeof organizationMembers.$inferSelect;
+export type SessionRow = typeof sessions.$inferSelect;
+export type RefreshTokenRow = typeof refreshTokens.$inferSelect;
+export type VerificationTokenRow = typeof verificationTokens.$inferSelect;
+export type PasswordResetTokenRow = typeof passwordResetTokens.$inferSelect;
+export type MfaMethodRow = typeof mfaMethods.$inferSelect;
+export type LoginAttemptRow = typeof loginAttempts.$inferSelect;
+export type TrustedDeviceRow = typeof trustedDevices.$inferSelect;
+export type IdentityDocumentRow = typeof identityDocuments.$inferSelect;
+export type AccountReviewRow = typeof accountReviews.$inferSelect;
+export type AccountRestrictionRow = typeof accountRestrictions.$inferSelect;
+export type ConsentRecordRow = typeof consentRecords.$inferSelect;
+

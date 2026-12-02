@@ -113,6 +113,7 @@ const NAV_ICONS: Record<string, React.ReactNode> = {
   blogs: <FiBookOpen className="text-[13px]" />,
   chatbot: <FiMessageCircle className="text-[13px]" />,
   security: <FiShield className="text-[13px]" />,
+  iam: <FiShield className="text-[13px]" />,
 };
 
 const DEFAULT_AVATAR = "/assets/about/director.jpg";

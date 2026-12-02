@@ -96,6 +96,12 @@ export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
     path: "/AdminSecurity",
     matchPaths: ["/AdminSecurity"],
   },
+  {
+    key: "iam",
+    label: "IAM Center",
+    path: "/admin/iam",
+    matchPaths: ["/admin/iam", "/AdminIAM"],
+  },
 ];
 
 export const ADMIN_SHELL_PATHS: string[] = [

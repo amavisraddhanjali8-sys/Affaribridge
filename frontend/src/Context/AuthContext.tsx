@@ -10,10 +10,15 @@ export interface UserProfile {
   phone?: string;
   company?: string;
   role: "customer" | "admin";
+  activeRole?: string;
+  approvedRoles?: string[];
+  permissions?: string[];
   logo?: string;
   verified?: boolean;
   emailVerified?: boolean;
+  phoneVerified?: boolean;
   accountStatus?: "ACTIVE" | "SUSPENDED";
+  approvalStatus?: "APPROVED" | "PENDING_APPROVAL" | "REJECTED";
   totpEnabled?: boolean;
   classification?: AccountClassification["statusCode"];
   purchaseGoods?: string[];
@@ -59,9 +64,29 @@ export interface AdminPayload {
   totpEnabled?: boolean;
 }
 
+export interface IamLoginPayload {
+  id: number | string;
+  name: string;
+  email: string;
+  username?: string | null;
+  phone?: string;
+  avatarUrl?: string;
+  status?: "ACTIVE" | "SUSPENDED";
+  approvalStatus?: "APPROVED" | "PENDING_APPROVAL" | "REJECTED";
+  activeRole: string;
+  approvedRoles: string[];
+  permissions: string[];
+  emailVerified?: boolean;
+  phoneVerified?: boolean;
+  mfaEnabled?: boolean;
+}
+
 interface AuthContextType {
   user: UserProfile | null;
   isLoggedIn: boolean;
+  activeRole: string;
+  approvedRoles: string[];
+  permissions: string[];
   loginCustomer: (
     customerData: CustomerPayload,
     token: string,
@@ -72,6 +97,13 @@ interface AuthContextType {
     token: string,
     refreshToken?: string
   ) => void;
+  loginIam: (
+    iamData: IamLoginPayload,
+    tokens: { accessToken: string; refreshToken?: string }
+  ) => void;
+  switchActiveRole: (roleKey: string) => Promise<boolean>;
+  hasPermission: (permissionKey: string) => boolean;
+  hasRole: (roleKey: string) => boolean;
   updateUser: (updatedData: Partial<UserProfile>) => void;
   logout: () => void;
 }
@@ -79,8 +111,15 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType>({
   user: null,
   isLoggedIn: false,
+  activeRole: "buyer",
+  approvedRoles: [],
+  permissions: [],
   loginCustomer: () => {},
   loginAdmin: () => {},
+  loginIam: () => {},
+  switchActiveRole: async () => false,
+  hasPermission: () => false,
+  hasRole: () => false,
   updateUser: () => {},
   logout: () => {},
 });
@@ -137,12 +176,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       phone: customerData.Cus_PhoneNumber || customerData.phone || "",
       company: customerData.Cus_CompanyName || customerData.company || "",
       role: "customer",
+      activeRole: "buyer",
+      approvedRoles: ["buyer"],
+      permissions: ["properties:read"],
       logo:
         customerData.Cus_Logo ||
         customerData.logo ||
         "/assets/logos/client-zenith.svg",
       verified: isVerified,
       emailVerified,
+      phoneVerified: false,
       accountStatus,
       totpEnabled: false,
       classification:
@@ -178,12 +221,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       phone: adminData.Admin_Phone || adminData.phone || "",
       company: "Innovista Fabriconix Executive",
       role: "admin",
+      activeRole: "admin",
+      approvedRoles: ["admin", "super_admin"],
+      permissions: ["users:read", "roles:read", "roles:manage", "iam_policies:read", "audit_logs:read"],
       logo:
         adminData.Admin_Profile ||
         adminData.logo ||
         "/assets/about/director.jpg",
       verified: isVerified,
       emailVerified,
+      phoneVerified: true,
       accountStatus,
       totpEnabled: Boolean(adminData.totpEnabled),
       classification:
@@ -202,6 +249,91 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(profile);
   }, []);
 
+  const loginIam = useCallback((
+    iamData: IamLoginPayload,
+    tokens: { accessToken: string; refreshToken?: string }
+  ) => {
+    const isAdmin =
+      iamData.activeRole === "admin" ||
+      iamData.activeRole === "super_admin" ||
+      iamData.approvedRoles.includes("admin") ||
+      iamData.approvedRoles.includes("super_admin");
+
+    const profile: UserProfile = {
+      id: iamData.id,
+      username: iamData.username,
+      name: iamData.name,
+      email: iamData.email,
+      phone: iamData.phone || "",
+      role: isAdmin ? "admin" : "customer",
+      activeRole: iamData.activeRole,
+      approvedRoles: iamData.approvedRoles,
+      permissions: iamData.permissions,
+      logo: iamData.avatarUrl || "/assets/about/director.jpg",
+      verified: iamData.approvalStatus === "APPROVED",
+      emailVerified: Boolean(iamData.emailVerified),
+      phoneVerified: Boolean(iamData.phoneVerified),
+      accountStatus: iamData.status || "ACTIVE",
+      approvalStatus: iamData.approvalStatus || "APPROVED",
+      totpEnabled: Boolean(iamData.mfaEnabled),
+      classification: isAdmin ? "VERIFIED_ADMIN" : "VERIFIED_CLIENT",
+    };
+
+    sessionStorage.setItem("userProfile", JSON.stringify(profile));
+    sessionStorage.setItem("accessToken", tokens.accessToken);
+    if (tokens.refreshToken) {
+      sessionStorage.setItem("refreshToken", tokens.refreshToken);
+    }
+    setUser(profile);
+  }, []);
+
+  const switchActiveRole = useCallback(async (roleKey: string): Promise<boolean> => {
+    try {
+      const token = sessionStorage.getItem("accessToken");
+      if (!token) return false;
+      const res = await fetch("/api/v1/auth/switch-active-role", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ roleKey }),
+      });
+      if (!res.ok) return false;
+      const data = await res.json();
+      if (data.tokens?.accessToken) {
+        sessionStorage.setItem("accessToken", data.tokens.accessToken);
+      }
+      setUser((prev) => {
+        if (!prev) return null;
+        const updated = {
+          ...prev,
+          activeRole: roleKey,
+          role: (roleKey === "admin" || roleKey === "super_admin" ? "admin" : "customer") as "admin" | "customer",
+        };
+        sessionStorage.setItem("userProfile", JSON.stringify(updated));
+        return updated;
+      });
+      return true;
+    } catch {
+      return false;
+    }
+  }, []);
+
+  const hasPermission = useCallback((permissionKey: string): boolean => {
+    if (!user) return false;
+    if (user.activeRole === "super_admin" || user.approvedRoles?.includes("super_admin")) {
+      return true;
+    }
+    return Boolean(user.permissions?.includes(permissionKey));
+  }, [user]);
+
+  const hasRole = useCallback((roleKey: string): boolean => {
+    if (!user) return false;
+    if (user.activeRole === roleKey) return true;
+    return Boolean(user.approvedRoles?.includes(roleKey));
+  }, [user]);
+
   const updateUser = useCallback((updatedData: Partial<UserProfile>) => {
     setUser((prev) => {
       if (!prev) return null;
@@ -212,6 +344,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   const logout = useCallback(() => {
+    const token = sessionStorage.getItem("accessToken");
+    if (token) {
+      fetch("/api/v1/auth/logout", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+      }).catch(() => null);
+    }
     sessionStorage.removeItem("userProfile");
     sessionStorage.removeItem("accessToken");
     sessionStorage.removeItem("refreshToken");
@@ -224,8 +363,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       value={{
         user,
         isLoggedIn: Boolean(user),
+        activeRole: user?.activeRole || "buyer",
+        approvedRoles: user?.approvedRoles || [],
+        permissions: user?.permissions || [],
         loginCustomer,
         loginAdmin,
+        loginIam,
+        switchActiveRole,
+        hasPermission,
+        hasRole,
         updateUser,
         logout,
       }}
