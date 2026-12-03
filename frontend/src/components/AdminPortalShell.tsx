@@ -98,6 +98,7 @@ interface AdminPortalShellProps {
 }
 
 const NAV_ICONS: Record<string, React.ReactNode> = {
+  "admin-portal": <FiSliders className="text-[13px]" />,
   founder: <FiCompass className="text-[13px]" />,
   locations: <FiMapPin className="text-[13px]" />,
   overview: <FiGrid className="text-[13px]" />,

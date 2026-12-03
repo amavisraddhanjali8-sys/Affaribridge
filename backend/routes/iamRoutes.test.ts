@@ -3,14 +3,8 @@ import assert from "node:assert/strict";
 import { iamStore } from "../db/iamStore.ts";
 import {
   IAM_ACCOUNT_TYPES,
-  getDefaultRolePermissions,
-  validatePasswordAgainstPolicy,
 } from "../../shared/iamDomain.ts";
-import {
-  issueIamSessionTokens,
-  requirePermission,
-} from "../middleware/iamAuth.ts";
-import { generateTotpSecret, sha256Hex, verifyPassword, verifyTotpCode } from "../utils/securityHelpers.ts";
+import { generateTotpSecret, sha256Hex } from "../utils/securityHelpers.ts";
 
 test("IAM Account Types & Role Catalog", async (t) => {
   await t.test("supports all 23 defined account types with proper metadata", async () => {
@@ -239,6 +233,7 @@ test("Horizontal and Vertical Privilege Escalation Prevention", async (t) => {
       email: "attacker@example.com",
       password: "Password123!",
     });
+    assert.ok(regularUser.id);
 
     // Roles policy dictates super_admin cannot be requested or self-assigned
     const superAdminRole = await iamStore.findRoleByKey("super_admin");

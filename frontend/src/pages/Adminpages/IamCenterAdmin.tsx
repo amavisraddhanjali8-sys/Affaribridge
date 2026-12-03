@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { useAuth } from "../../Context/AuthContext";
 import { IAM_ACCOUNT_TYPES, IAM_PERMISSIONS, type IamSystemPolicies } from "../../../../shared/iamDomain";
 import {
   FiShield,
@@ -140,8 +139,6 @@ export interface IamAccessReviewResult {
 }
 
 export default function IamCenterAdmin() {
-  const { user } = useAuth();
-
   const [activeTab, setActiveTab] = useState<IamAdminTabId>("users");
 
   const [loading, setLoading] = useState(false);
@@ -568,22 +565,24 @@ export default function IamCenterAdmin() {
 
         {/* Navigation Tabs */}
         <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-2">
-          {[
-            { id: "users", label: "User Directory & Roles", icon: FiUsers },
-            { id: "approvals", label: "Account Approval Queue", icon: FiCheckSquare },
-            { id: "documents", label: "Identity Documents", icon: FiFileText },
-            { id: "matrix", label: "Roles & Permissions Matrix", icon: FiSliders },
-            { id: "orgs", label: "Organizations & Firms", icon: FiBriefcase },
-            { id: "policies", label: "IAM System Policies", icon: FiLock },
-            { id: "audits", label: "Audit & Access Review", icon: FiActivity },
-          ].map((tab) => {
+          {(
+            [
+              { id: "users", label: "User Directory & Roles", icon: FiUsers },
+              { id: "approvals", label: "Account Approval Queue", icon: FiCheckSquare },
+              { id: "documents", label: "Identity Documents", icon: FiFileText },
+              { id: "matrix", label: "Roles & Permissions Matrix", icon: FiSliders },
+              { id: "orgs", label: "Organizations & Firms", icon: FiBriefcase },
+              { id: "policies", label: "IAM System Policies", icon: FiLock },
+              { id: "audits", label: "Audit & Access Review", icon: FiActivity },
+            ] as const
+          ).map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setActiveTab(tab.id as any)}
+                onClick={() => setActiveTab(tab.id)}
                 className={`px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 transition ${
                   isActive
                     ? "bg-blue-600 text-white shadow-md shadow-blue-500/20"
@@ -661,7 +660,7 @@ export default function IamCenterAdmin() {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {usersList.map((u) => {
-                    const approvedRoles = (u.roles || []).filter((r: any) => r.status === "APPROVED");
+                    const approvedRoles = (u.roles || []).filter((r: IamAdminUserRole) => r.status === "APPROVED");
                     return (
                       <tr key={u.id} className="hover:bg-slate-50/50 transition">
                         <td className="py-3.5 px-4">
@@ -684,9 +683,9 @@ export default function IamCenterAdmin() {
                         </td>
                         <td className="py-3.5 px-4">
                           <div className="flex flex-wrap gap-1">
-                            {approvedRoles.map((r: any) => (
+                            {approvedRoles.map((r: IamAdminUserRole) => (
                               <span
-                                key={r.id}
+                                key={r.id || r.roleKey}
                                 className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
                                   r.isPrimary
                                     ? "bg-blue-100 text-blue-800 border border-blue-200"
@@ -780,7 +779,7 @@ export default function IamCenterAdmin() {
                       </span>
                     </div>
 
-                    {item.roleRequests?.map((req: any) => (
+                    {item.roleRequests?.map((req) => (
                       <div key={req.id} className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                           <p className="font-bold text-blue-900">Requested Role: {req.roleName || req.roleKey}</p>
@@ -1126,7 +1125,10 @@ export default function IamCenterAdmin() {
                         onChange={(e) =>
                           setPolicies({
                             ...policies,
-                            verification: { ...policies.verification, mfaPolicy: e.target.value as any },
+                            verification: {
+                              ...policies.verification,
+                              mfaPolicy: e.target.value as IamSystemPolicies["verification"]["mfaPolicy"],
+                            },
                           })
                         }
                         className="w-4 h-4 text-blue-600"
@@ -1301,7 +1303,7 @@ export default function IamCenterAdmin() {
             </p>
 
             <div className="space-y-2 max-h-52 overflow-y-auto">
-              {(selectedUser.roles || []).map((r: any) => (
+              {(selectedUser.roles || []).map((r: IamAdminUserRole) => (
                 <div key={r.id} className="p-2.5 rounded-lg border border-slate-200 flex items-center justify-between text-xs">
                   <div>
                     <span className="font-bold text-slate-900">{r.roleName || r.roleKey}</span>
@@ -1398,6 +1400,97 @@ export default function IamCenterAdmin() {
                 className="px-4 py-1.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-semibold shadow"
               >
                 Confirm Suspension
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Create Custom Role Modal */}
+      {showCreateRoleModal && (
+        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-slate-100">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 className="font-bold text-sm text-slate-900 flex items-center gap-2">
+                <FiPlus className="w-4 h-4 text-blue-600" /> Create Custom IAM Role
+              </h3>
+              <button
+                type="button"
+                onClick={() => setShowCreateRoleModal(false)}
+                className="text-slate-400 hover:text-slate-600 text-xs"
+              >
+                ✕
+              </button>
+            </div>
+            <p className="text-xs text-slate-500">
+              Define a custom organizational or professional role with configurable approval requirements.
+            </p>
+            <div className="space-y-3">
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Role Name *</label>
+                <input
+                  type="text"
+                  value={newRoleName}
+                  onChange={(e) => {
+                    setNewRoleName(e.target.value);
+                    if (!newRoleKey) {
+                      setNewRoleKey(e.target.value.toLowerCase().replace(/[^a-z0-9]+/g, "_"));
+                    }
+                  }}
+                  placeholder="e.g. Senior Property Valuer"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-600"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Role Unique Key *</label>
+                <input
+                  type="text"
+                  value={newRoleKey}
+                  onChange={(e) => setNewRoleKey(e.target.value.toLowerCase().replace(/[^a-z0-9_]+/g, ""))}
+                  placeholder="e.g. senior_property_valuer"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-mono focus:ring-2 focus:ring-blue-600"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700 mb-1">Category</label>
+                <select
+                  value={newRoleCategory}
+                  onChange={(e) => setNewRoleCategory(e.target.value)}
+                  className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-600"
+                >
+                  <option value="Commercial">Commercial</option>
+                  <option value="Residential">Residential</option>
+                  <option value="Professional">Professional (Legal / Finance / Survey)</option>
+                  <option value="Administrative">Administrative</option>
+                  <option value="Support">Support & Concierge</option>
+                </select>
+              </div>
+              <label className="flex items-center gap-2 cursor-pointer pt-1">
+                <input
+                  type="checkbox"
+                  checked={newRoleApproval}
+                  onChange={(e) => setNewRoleApproval(e.target.checked)}
+                  className="w-4 h-4 text-blue-600 rounded"
+                />
+                <span className="text-xs text-slate-700 font-medium">
+                  Require compliance / identity verification approval to activate
+                </span>
+              </label>
+            </div>
+            <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+              <button
+                type="button"
+                onClick={() => setShowCreateRoleModal(false)}
+                className="px-4 py-2 border border-slate-200 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleCreateCustomRole}
+                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow"
+              >
+                Create Role
               </button>
             </div>
           </div>

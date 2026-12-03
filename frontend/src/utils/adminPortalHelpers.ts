@@ -7,6 +7,12 @@ export interface AdminNavItem {
 
 export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
   {
+    key: "admin-portal",
+    label: "Admin Portal",
+    path: "/AdminPortal",
+    matchPaths: ["/AdminPortal", "/admin/affari", "/admin/crm", "/admin/properties", "/admin/settings"],
+  },
+  {
     key: "founder",
     label: "Affari HQ",
     path: "/AffariFounder",

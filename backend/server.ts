@@ -8,6 +8,8 @@ import { fileURLToPath } from "url";
 import multer from "multer";
 import affariRoutes from "./routes/affariRoutes.ts";
 import iamRoutes from "./routes/iamRoutes.ts";
+import affariAdminRoutes from "./routes/affariAdminRoutes.ts";
+import requirementMarketplaceRoutes from "./routes/requirementMarketplaceRoutes.ts";
 import {
   DEFAULT_ABOUT_SECTIONS,
   DEFAULT_CLIENTS,
@@ -6145,6 +6147,10 @@ app.delete("/api/home-featured-products/accessories/:id", requireAdminOrStaff, a
 });
 
 app.use("/api/affari", affariRoutes);
+app.use("/api/v1", affariAdminRoutes);
+app.use("/api", affariAdminRoutes);
+app.use("/api/v1", requirementMarketplaceRoutes);
+app.use("/api", requirementMarketplaceRoutes);
 app.use("/api/v1", iamRoutes);
 app.use("/api", iamRoutes);
 

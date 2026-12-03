@@ -1,7 +1,6 @@
 import { Router, type Request, type Response } from "express";
 import QRCode from "qrcode";
 import {
-  DEFAULT_IAM_POLICIES,
   isPrivilegedRole,
   validatePasswordAgainstPolicy,
 } from "../../shared/iamDomain.ts";

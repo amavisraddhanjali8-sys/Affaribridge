@@ -1971,3 +1971,5 @@ export type AccountReviewRow = typeof accountReviews.$inferSelect;
 export type AccountRestrictionRow = typeof accountRestrictions.$inferSelect;
 export type ConsentRecordRow = typeof consentRecords.$inferSelect;
 
+export * from "./affariSchema.ts";
+

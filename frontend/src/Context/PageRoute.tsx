@@ -66,6 +66,7 @@ const IamProfilePage = lazy(() => import("../pages/iam/IamProfilePage"));
 const IamSecurityPage = lazy(() => import("../pages/iam/IamSecurityPage"));
 const IamDocumentsPage = lazy(() => import("../pages/iam/IamDocumentsPage"));
 const IamCenterAdmin = lazy(() => import("../pages/Adminpages/IamCenterAdmin"));
+const AffariAdminPortal = lazy(() => import("../pages/Adminpages/AffariAdminPortal"));
 
 function RouteFallback() {
   return (
@@ -119,6 +120,8 @@ function MainContent() {
                 <Route path="/" element={<Home />} />
                 <Route path="/marketplace" element={<MarketplacePage />} />
                 <Route path="/reverse-marketplace" element={<ReverseMarketplacePage />} />
+                <Route path="/requirements" element={<ReverseMarketplacePage />} />
+                <Route path="/requirements-marketplace" element={<ReverseMarketplacePage />} />
                 <Route path="/services" element={<ServicesCatalogPage />} />
                 <Route path="/tools" element={<PropertyToolsPage />} />
                 <Route path="/partners" element={<PartnerNetworkPage />} />
@@ -173,6 +176,11 @@ function MainContent() {
                 <Route path="/iam/documents" element={<RequireAuthRoute><IamDocumentsPage /></RequireAuthRoute>} />
                 <Route path="/admin/iam" element={<RequireAdminRoute><IamCenterAdmin /></RequireAdminRoute>} />
                 <Route path="/AdminIAM" element={<RequireAdminRoute><IamCenterAdmin /></RequireAdminRoute>} />
+                <Route path="/AdminPortal" element={<RequireAdminRoute><AffariAdminPortal /></RequireAdminRoute>} />
+                <Route path="/admin/affari" element={<RequireAdminRoute><AffariAdminPortal /></RequireAdminRoute>} />
+                <Route path="/admin/crm" element={<RequireAdminRoute><AffariAdminPortal /></RequireAdminRoute>} />
+                <Route path="/admin/properties" element={<RequireAdminRoute><AffariAdminPortal /></RequireAdminRoute>} />
+                <Route path="/admin/settings" element={<RequireAdminRoute><AffariAdminPortal /></RequireAdminRoute>} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
