@@ -71,6 +71,116 @@ test("PostgreSQL Drizzle schema defines all expected tables, columns, indexes, a
     { table: schema.chatbotAiCache, name: "chatbot_ai_cache" },
     { table: schema.chatbotAiUsage, name: "chatbot_ai_usage" },
     { table: schema.chatbotConfigHistory, name: "chatbot_config_history" },
+    { table: schema.agentCalendars, name: "agent_calendars" },
+    { table: schema.appointmentTypes, name: "appointment_types" },
+    { table: schema.propertyAvailability, name: "property_availability" },
+    { table: schema.availabilitySlots, name: "availability_slots" },
+    { table: schema.appointmentParticipants, name: "appointment_participants" },
+    { table: schema.appointmentStatusHistory, name: "appointment_status_history" },
+    { table: schema.appointmentReminders, name: "appointment_reminders" },
+    { table: schema.viewingFeedback, name: "viewing_feedback" },
+    { table: schema.inspectionRequests, name: "inspection_requests" },
+    { table: schema.inspectionReports, name: "inspection_reports" },
+    { table: schema.offers, name: "offers" },
+    { table: schema.offerVersions, name: "offer_versions" },
+    { table: schema.counteroffers, name: "counteroffers" },
+    { table: schema.negotiations, name: "negotiations" },
+    { table: schema.negotiationMessages, name: "negotiation_messages" },
+    { table: schema.transactions, name: "transactions" },
+    { table: schema.transactionParticipants, name: "transaction_participants" },
+    { table: schema.transactionStages, name: "transaction_stages" },
+    { table: schema.transactionTasks, name: "transaction_tasks" },
+    { table: schema.transactionDocuments, name: "transaction_documents" },
+    { table: schema.transactionConditions, name: "transaction_conditions" },
+    { table: schema.reservationRequests, name: "reservation_requests" },
+    { table: schema.reservationPayments, name: "reservation_payments" },
+    { table: schema.transactionApprovals, name: "transaction_approvals" },
+    { table: schema.handoverRecords, name: "handover_records" },
+    { table: schema.transactionStatusHistory, name: "transaction_status_history" },
+    { table: schema.legalProviders, name: "legal_providers" },
+    { table: schema.professionalCredentials, name: "professional_credentials" },
+    { table: schema.legalServices, name: "legal_services" },
+    { table: schema.legalServicePrices, name: "legal_service_prices" },
+    { table: schema.legalCases, name: "legal_cases" },
+    { table: schema.legalCaseAssignments, name: "legal_case_assignments" },
+    { table: schema.legalCaseParticipants, name: "legal_case_participants" },
+    { table: schema.legalCaseDocuments, name: "legal_case_documents" },
+    { table: schema.legalChecklists, name: "legal_checklists" },
+    { table: schema.legalReviews, name: "legal_reviews" },
+    { table: schema.legalOpinions, name: "legal_opinions" },
+    { table: schema.legalAppointments, name: "legal_appointments" },
+    { table: schema.legalCaseStatusHistory, name: "legal_case_status_history" },
+    { table: schema.legalInvoices, name: "legal_invoices" },
+    { table: schema.valuationRequests, name: "valuation_requests" },
+    { table: schema.valuationMethods, name: "valuation_methods" },
+    { table: schema.valuationReports, name: "valuation_reports" },
+    { table: schema.comparableProperties, name: "comparable_properties" },
+    { table: schema.marketObservations, name: "market_observations" },
+    { table: schema.marketPriceIndices, name: "market_price_indices" },
+    { table: schema.rentalMarketObservations, name: "rental_market_observations" },
+    { table: schema.investmentScenarios, name: "investment_scenarios" },
+    { table: schema.investmentCalculations, name: "investment_calculations" },
+    { table: schema.valuationAdjustments, name: "valuation_adjustments" },
+    { table: schema.marketDataSources, name: "market_data_sources" },
+    { table: schema.financialPartners, name: "financial_partners" },
+    { table: schema.loanProducts, name: "loan_products" },
+    { table: schema.loanInterestRates, name: "loan_interest_rates" },
+    { table: schema.loanEligibilityRules, name: "loan_eligibility_rules" },
+    { table: schema.financingRequests, name: "financing_requests" },
+    { table: schema.financingDocuments, name: "financing_documents" },
+    { table: schema.financingReferrals, name: "financing_referrals" },
+    { table: schema.financingStatusHistory, name: "financing_status_history" },
+    { table: schema.affordabilityCalculations, name: "affordability_calculations" },
+    { table: schema.financingConsents, name: "financing_consents" },
+    { table: schema.rentalUnits, name: "rental_units" },
+    { table: schema.rentalApplications, name: "rental_applications" },
+    { table: schema.tenantProfiles, name: "tenant_profiles" },
+    { table: schema.tenantScreeningConsents, name: "tenant_screening_consents" },
+    { table: schema.tenancyAgreements, name: "tenancy_agreements" },
+    { table: schema.tenancyParticipants, name: "tenancy_participants" },
+    { table: schema.rentalSchedules, name: "rental_schedules" },
+    { table: schema.rentalInvoices, name: "rental_invoices" },
+    { table: schema.rentalPayments, name: "rental_payments" },
+    { table: schema.rentalDeposits, name: "rental_deposits" },
+    { table: schema.depositAdjustments, name: "deposit_adjustments" },
+    { table: schema.rentalReceipts, name: "rental_receipts" },
+    { table: schema.rentReviews, name: "rent_reviews" },
+    { table: schema.tenancyRenewals, name: "tenancy_renewals" },
+    { table: schema.tenancyNotices, name: "tenancy_notices" },
+    { table: schema.moveInInspections, name: "move_in_inspections" },
+    { table: schema.moveOutInspections, name: "move_out_inspections" },
+    { table: schema.tenancyStatusHistory, name: "tenancy_status_history" },
+    { table: schema.partnerCategories, name: "partner_categories" },
+    { table: schema.partners, name: "partners" },
+    { table: schema.partnerCredentials, name: "partner_credentials" },
+    { table: schema.partnerServiceAreas, name: "partner_service_areas" },
+    { table: schema.partnerServices, name: "partner_services" },
+    { table: schema.servicePackages, name: "service_packages" },
+    { table: schema.serviceRequests, name: "service_requests" },
+    { table: schema.serviceRequestItems, name: "service_request_items" },
+    { table: schema.serviceQuotations, name: "service_quotations" },
+    { table: schema.quotationVersions, name: "quotation_versions" },
+    { table: schema.serviceOrders, name: "service_orders" },
+    { table: schema.serviceAssignments, name: "service_assignments" },
+    { table: schema.serviceMilestones, name: "service_milestones" },
+    { table: schema.serviceDeliverables, name: "service_deliverables" },
+    { table: schema.partnerReviews, name: "partner_reviews" },
+    { table: schema.partnerCommissions, name: "partner_commissions" },
+    { table: schema.partnerSettlements, name: "partner_settlements" },
+    { table: schema.maintenanceCategories, name: "maintenance_categories" },
+    { table: schema.maintenancePriorities, name: "maintenance_priorities" },
+    { table: schema.maintenanceRequests, name: "maintenance_requests" },
+    { table: schema.maintenanceAssignments, name: "maintenance_assignments" },
+    { table: schema.maintenanceQuotes, name: "maintenance_quotes" },
+    { table: schema.maintenanceAssets, name: "maintenance_assets" },
+    { table: schema.maintenanceSchedules, name: "maintenance_schedules" },
+    { table: schema.assetServiceHistory, name: "asset_service_history" },
+    { table: schema.renovationProjects, name: "renovation_projects" },
+    { table: schema.renovationMilestones, name: "renovation_milestones" },
+    { table: schema.renovationExpenses, name: "renovation_expenses" },
+    { table: schema.propertyWarranties, name: "property_warranties" },
+    { table: schema.warrantyClaims, name: "warranty_claims" },
+    { table: schema.afterSalesCases, name: "after_sales_cases" },
   ];
 
   for (const item of expectedTableConfigs) {
@@ -78,6 +188,46 @@ test("PostgreSQL Drizzle schema defines all expected tables, columns, indexes, a
     assert.equal(cfg.name, item.name);
     assert.ok(cfg.columns.length > 0, `${item.name} should have columns`);
   }
+
+  const apptCfg = getTableConfig(schema.appointments);
+  assert.ok(
+    apptCfg.indexes.some((i) => i.config.name === "uniq_appt_property_slot_active"),
+    "appointments should enforce DB-level property slot concurrency lock"
+  );
+  assert.ok(
+    apptCfg.indexes.some((i) => i.config.name === "uniq_appt_agent_slot_active"),
+    "appointments should enforce DB-level agent slot concurrency lock"
+  );
+
+  const offerVersionsCfg = getTableConfig(schema.offerVersions);
+  assert.ok(
+    offerVersionsCfg.indexes.some((i) => i.config.name === "uniq_offer_version_num"),
+    "offer_versions should enforce unique immutable version numbering per offer"
+  );
+
+  const reservationCfg = getTableConfig(schema.reservationRequests);
+  assert.ok(
+    reservationCfg.indexes.some((i) => i.config.name === "uniq_active_property_reservation"),
+    "reservation_requests should prevent concurrent active reservations on the same property"
+  );
+
+  const rentalInvoicesCfg = getTableConfig(schema.rentalInvoices);
+  assert.ok(
+    rentalInvoicesCfg.indexes.some((i) => i.config.name === "uniq_rental_invoice_idempotency"),
+    "rental_invoices should enforce unique idempotency key per billing period"
+  );
+
+  const quotationVersionsCfg = getTableConfig(schema.quotationVersions);
+  assert.ok(
+    quotationVersionsCfg.indexes.some((i) => i.config.name === "uniq_quotation_version_num"),
+    "quotation_versions should enforce unique immutable version numbers per quotation"
+  );
+
+  const partnerReviewsCfg = getTableConfig(schema.partnerReviews);
+  assert.ok(
+    partnerReviewsCfg.indexes.some((i) => i.config.name === "uniq_partner_review_order"),
+    "partner_reviews should enforce one verified review per service order"
+  );
 
   const usersCfg = getTableConfig(schema.users);
   const userColNames = new Set(usersCfg.columns.map((c) => c.name));

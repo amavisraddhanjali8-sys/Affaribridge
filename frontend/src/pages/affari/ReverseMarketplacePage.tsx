@@ -9,7 +9,6 @@ import {
   FiClock,
   FiShield,
   FiMapPin,
-  FiDollarSign,
   FiHome,
   FiSend,
   FiSliders,
@@ -88,7 +87,6 @@ const COMMON_CONDITIONS = [
 export default function ReverseMarketplacePage() {
   const { message } = AntdApp.useApp();
   const { user } = useAuth();
-  const isAdmin = user?.role === "admin" || user?.role === "staff";
 
   // State
   const [requirements, setRequirements] = useState<CustomerRequirementRecord[]>([]);
@@ -116,10 +114,10 @@ export default function ReverseMarketplacePage() {
   const [pubMinSize, setPubMinSize] = useState("2000");
   const [pubSizeUnit, setPubSizeUnit] = useState("sqft");
   const [pubBedrooms, setPubBedrooms] = useState(3);
-  const [pubBathrooms, setPubBathrooms] = useState(2);
+  const pubBathrooms = 2;
   const [pubParking, setPubParking] = useState(2);
   const [pubFinancing, setPubFinancing] = useState<FinancingStatus>("PRE_APPROVED");
-  const [pubDate, setPubDate] = useState("2026-05-31");
+  const pubDate = "2026-05-31";
   const [pubSelectedFacilities, setPubSelectedFacilities] = useState<string[]>([
     "three_phase_electricity",
     "security_24_7",
@@ -141,8 +139,8 @@ export default function ReverseMarketplacePage() {
   const [offerPrice, setOfferPrice] = useState("280000000");
   const [offerPitch, setOfferPitch] = useState("");
   const [offerHandoverDate, setOfferHandoverDate] = useState("2026-04-15");
-  const [offerRespondentRole, setOfferRespondentRole] = useState<"PROPERTY_OWNER" | "VERIFIED_AGENT" | "BROKER">("VERIFIED_AGENT");
-  const [offerRespondentName, setOfferRespondentName] = useState(user?.name || "Licensed Real Estate Partner");
+  const offerRespondentRole: "PROPERTY_OWNER" | "VERIFIED_AGENT" | "BROKER" = "VERIFIED_AGENT";
+  const offerRespondentName = user?.name || "Licensed Real Estate Partner";
   const [submittingOffer, setSubmittingOffer] = useState(false);
 
   // Match Explanation Detail Modal

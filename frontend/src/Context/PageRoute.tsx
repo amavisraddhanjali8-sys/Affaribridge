@@ -67,6 +67,22 @@ const IamSecurityPage = lazy(() => import("../pages/iam/IamSecurityPage"));
 const IamDocumentsPage = lazy(() => import("../pages/iam/IamDocumentsPage"));
 const IamCenterAdmin = lazy(() => import("../pages/Adminpages/IamCenterAdmin"));
 const AffariAdminPortal = lazy(() => import("../pages/Adminpages/AffariAdminPortal"));
+const AppointmentsPage = lazy(() => import("../pages/affari/AppointmentsPage"));
+const AppointmentsAdmin = lazy(() => import("../pages/Adminpages/AppointmentsAdmin"));
+const TransactionsPage = lazy(() => import("../pages/affari/TransactionsPage"));
+const LegalMarketplacePage = lazy(() => import("../pages/affari/LegalMarketplacePage"));
+const TransactionsAndLegalAdmin = lazy(() => import("../pages/Adminpages/TransactionsAndLegalAdmin"));
+const ValuationInvestmentPage = lazy(() => import("../pages/affari/ValuationInvestmentPage"));
+const FinancingPage = lazy(() => import("../pages/affari/FinancingPage"));
+const RentalsPage = lazy(() => import("../pages/affari/RentalsPage"));
+const IntelligenceFinanceRentalAdmin = lazy(
+  () => import("../pages/Adminpages/IntelligenceFinanceRentalAdmin")
+);
+const PartnerMarketplacePage = lazy(() => import("../pages/affari/PartnerMarketplacePage"));
+const MaintenanceLifecyclePage = lazy(() => import("../pages/affari/MaintenanceLifecyclePage"));
+const PartnersAndLifecycleAdmin = lazy(
+  () => import("../pages/Adminpages/PartnersAndLifecycleAdmin")
+);
 
 function RouteFallback() {
   return (
@@ -126,6 +142,32 @@ function MainContent() {
                 <Route path="/tools" element={<PropertyToolsPage />} />
                 <Route path="/partners" element={<PartnerNetworkPage />} />
                 <Route path="/workspace" element={<CustomerWorkspacePage />} />
+                <Route path="/appointments" element={<AppointmentsPage />} />
+                <Route path="/viewings" element={<AppointmentsPage />} />
+                <Route path="/calendars" element={<AppointmentsPage />} />
+                <Route path="/transactions" element={<TransactionsPage />} />
+                <Route path="/offers" element={<TransactionsPage />} />
+                <Route path="/handovers" element={<TransactionsPage />} />
+                <Route path="/legal" element={<LegalMarketplacePage />} />
+                <Route path="/legal-services" element={<LegalMarketplacePage />} />
+                <Route path="/legal-portal" element={<LegalMarketplacePage />} />
+                <Route path="/valuations" element={<ValuationInvestmentPage />} />
+                <Route path="/market-intelligence" element={<ValuationInvestmentPage />} />
+                <Route path="/investment" element={<ValuationInvestmentPage />} />
+                <Route path="/financing" element={<FinancingPage />} />
+                <Route path="/loans" element={<FinancingPage />} />
+                <Route path="/calculators" element={<FinancingPage />} />
+                <Route path="/rentals" element={<RentalsPage />} />
+                <Route path="/tenancies" element={<RentalsPage />} />
+                <Route path="/landlord" element={<RentalsPage />} />
+                <Route path="/tenant" element={<RentalsPage />} />
+                <Route path="/partner-marketplace" element={<PartnerMarketplacePage />} />
+                <Route path="/professional-services" element={<PartnerMarketplacePage />} />
+                <Route path="/partner-portal" element={<PartnerMarketplacePage />} />
+                <Route path="/maintenance" element={<MaintenanceLifecyclePage />} />
+                <Route path="/renovations" element={<MaintenanceLifecyclePage />} />
+                <Route path="/warranties" element={<MaintenanceLifecyclePage />} />
+                <Route path="/after-sales" element={<MaintenanceLifecyclePage />} />
                 <Route path="/policies" element={<PoliciesAndHelpPage />} />
                 <Route path="/locations" element={<LocationLandingPage />} />
                 <Route path="/locations/:slug" element={<LocationLandingPage />} />
@@ -181,6 +223,18 @@ function MainContent() {
                 <Route path="/admin/crm" element={<RequireAdminRoute><AffariAdminPortal /></RequireAdminRoute>} />
                 <Route path="/admin/properties" element={<RequireAdminRoute><AffariAdminPortal /></RequireAdminRoute>} />
                 <Route path="/admin/settings" element={<RequireAdminRoute><AffariAdminPortal /></RequireAdminRoute>} />
+                <Route path="/admin/appointments" element={<RequireAdminRoute><AppointmentsAdmin /></RequireAdminRoute>} />
+                <Route path="/AppointmentsAdmin" element={<RequireAdminRoute><AppointmentsAdmin /></RequireAdminRoute>} />
+                <Route path="/admin/transactions" element={<RequireAdminRoute><TransactionsAndLegalAdmin /></RequireAdminRoute>} />
+                <Route path="/admin/legal" element={<RequireAdminRoute><TransactionsAndLegalAdmin /></RequireAdminRoute>} />
+                <Route path="/TransactionsLegalAdmin" element={<RequireAdminRoute><TransactionsAndLegalAdmin /></RequireAdminRoute>} />
+                <Route path="/admin/intelligence-finance-rentals" element={<RequireAdminRoute><IntelligenceFinanceRentalAdmin /></RequireAdminRoute>} />
+                <Route path="/admin/valuation" element={<RequireAdminRoute><IntelligenceFinanceRentalAdmin /></RequireAdminRoute>} />
+                <Route path="/admin/financing" element={<RequireAdminRoute><IntelligenceFinanceRentalAdmin /></RequireAdminRoute>} />
+                <Route path="/admin/rentals" element={<RequireAdminRoute><IntelligenceFinanceRentalAdmin /></RequireAdminRoute>} />
+                <Route path="/admin/partners-marketplace" element={<RequireAdminRoute><PartnersAndLifecycleAdmin /></RequireAdminRoute>} />
+                <Route path="/admin/maintenance" element={<RequireAdminRoute><PartnersAndLifecycleAdmin /></RequireAdminRoute>} />
+                <Route path="/admin/lifecycle" element={<RequireAdminRoute><PartnersAndLifecycleAdmin /></RequireAdminRoute>} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>

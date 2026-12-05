@@ -418,44 +418,394 @@ export const appointmentMonthlyTemplates = pgTable("appointment_monthly_template
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+export const agentCalendars = pgTable(
+  "agent_calendars",
+  {
+    id: serial("id").primaryKey(),
+    agentCode: text("agent_code").notNull().unique(),
+    userId: integer("user_id").references(() => users.id, { onDelete: "set null" }),
+    fullName: text("full_name").notNull(),
+    email: text("email").notNull(),
+    phone: text("phone").notNull().default(""),
+    roleKey: text("role_key").notNull().default("real_estate_agent"),
+    specialization: text("specialization").notNull().default("Property Advisory"),
+    districts: jsonb("districts").$type<string[]>().notNull().default([]),
+    workingHours: jsonb("working_hours")
+      .$type<Array<{ dayOfWeek: number; label: string; enabled: boolean; startTime: string; endTime: string; breakStart?: string; breakEnd?: string }>>()
+      .notNull()
+      .default([]),
+    timezone: text("timezone").notNull().default("Asia/Colombo"),
+    defaultBufferMinutes: integer("default_buffer_minutes").notNull().default(15),
+    maxDailyAppointments: integer("max_daily_appointments").notNull().default(8),
+    externalCalendarConnected: boolean("external_calendar_connected").notNull().default(false),
+    externalProvider: text("external_provider").notNull().default(""),
+    externalCalendarEmail: text("external_calendar_email").notNull().default(""),
+    syncEnabled: boolean("sync_enabled").notNull().default(false),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("idx_agent_calendars_role").on(table.roleKey),
+    index("idx_agent_calendars_email").on(table.email),
+    index("idx_agent_calendars_active").on(table.isActive),
+  ]
+);
+
+export const appointmentTypes = pgTable(
+  "appointment_types",
+  {
+    id: serial("id").primaryKey(),
+    typeKey: text("type_key").notNull().unique(),
+    name: text("name").notNull(),
+    description: text("description").notNull().default(""),
+    category: text("category").notNull().default("VIEWING"), // 'VIEWING' | 'CONSULTATION' | 'INSPECTION' | 'HANDOVER'
+    meetingModeDefault: text("meeting_mode_default").notNull().default("IN_PERSON"),
+    defaultDurationMinutes: integer("default_duration_minutes").notNull().default(45),
+    bufferBeforeMinutes: integer("buffer_before_minutes").notNull().default(15),
+    bufferAfterMinutes: integer("buffer_after_minutes").notNull().default(15),
+    cancellationCutoffHours: integer("cancellation_cutoff_hours").notNull().default(24),
+    lateCancellationFeeLkr: integer("late_cancellation_fee_lkr").notNull().default(0),
+    bookingFeeLkr: integer("booking_fee_lkr").notNull().default(0),
+    requiresProperty: boolean("requires_property").notNull().default(true),
+    requiresInspectorRole: text("requires_inspector_role").notNull().default("real_estate_agent"),
+    enabledChannels: jsonb("enabled_channels").$type<string[]>().notNull().default(["EMAIL", "IN_APP"]),
+    isActive: boolean("is_active").notNull().default(true),
+    sortOrder: integer("sort_order").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("idx_appointment_types_category").on(table.category),
+    index("idx_appointment_types_active").on(table.isActive, table.sortOrder),
+  ]
+);
+
+export const propertyAvailability = pgTable(
+  "property_availability",
+  {
+    id: serial("id").primaryKey(),
+    propertyId: text("property_id").notNull().unique(),
+    propertyCode: text("property_code").notNull().default(""),
+    propertyTitle: text("property_title").notNull().default(""),
+    district: text("district").notNull().default(""),
+    isAvailableForViewing: boolean("is_available_for_viewing").notNull().default(true),
+    defaultDurationMinutes: integer("default_duration_minutes").notNull().default(45),
+    bufferMinutes: integer("buffer_minutes").notNull().default(15),
+    requireOwnerApproval: boolean("require_owner_approval").notNull().default(false),
+    accessInstructions: text("access_instructions").notNull().default(""),
+    viewingDays: jsonb("viewing_days").$type<number[]>().notNull().default([1, 2, 3, 4, 5, 6]),
+    windowStartTime: text("window_start_time").notNull().default("09:00"),
+    windowEndTime: text("window_end_time").notNull().default("17:30"),
+    blackoutDates: jsonb("blackout_dates")
+      .$type<Array<{ date: string; reason: string }>>()
+      .notNull()
+      .default([]),
+    updatedBy: text("updated_by").default("system"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("idx_property_availability_district").on(table.district),
+    index("idx_property_availability_open").on(table.isAvailableForViewing),
+  ]
+);
+
+export const availabilitySlots = pgTable(
+  "availability_slots",
+  {
+    id: serial("id").primaryKey(),
+    slotCode: text("slot_code").notNull().unique(),
+    scopeType: text("scope_type").notNull().default("GLOBAL"), // 'GLOBAL' | 'AGENT' | 'PROPERTY'
+    agentCalendarId: integer("agent_calendar_id").references(() => agentCalendars.id, {
+      onDelete: "cascade",
+    }),
+    propertyId: text("property_id").notNull().default(""),
+    dayOfWeek: integer("day_of_week"),
+    specificDate: text("specific_date"),
+    startTime: text("start_time").notNull(),
+    endTime: text("end_time").notNull(),
+    slotLabel: text("slot_label").notNull(),
+    isBlocked: boolean("is_blocked").notNull().default(false),
+    blockReason: text("block_reason").notNull().default(""),
+    capacity: integer("capacity").notNull().default(1),
+    timezone: text("timezone").notNull().default("Asia/Colombo"),
+    isActive: boolean("is_active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("idx_availability_slots_scope").on(table.scopeType, table.specificDate),
+    index("idx_availability_slots_agent").on(table.agentCalendarId),
+    index("idx_availability_slots_property").on(table.propertyId),
+  ]
+);
+
 export const appointments = pgTable(
   "appointments",
   {
     id: serial("id").primaryKey(),
-    bookingCode: text("booking_code").notNull().unique(), // e.g. 'SV-2041'
+    bookingCode: text("booking_code").notNull().unique(), // e.g. 'SV-2041' or 'APT-9012'
     slotId: integer("slot_id").references(() => appointmentSlots.id, {
       onDelete: "set null",
     }),
+    appointmentTypeKey: text("appointment_type_key").notNull().default("PHYSICAL_VIEWING"),
     visitDate: text("visit_date").notNull(), // YYYY-MM-DD
     slotTime: text("slot_time").notNull(), // HH:mm
+    endTime: text("end_time").notNull().default(""), // HH:mm
     slotLabel: text("slot_label").notNull(),
+    durationMinutes: integer("duration_minutes").notNull().default(60),
+    bufferBeforeMinutes: integer("buffer_before_minutes").notNull().default(15),
+    bufferAfterMinutes: integer("buffer_after_minutes").notNull().default(15),
+    propertyId: text("property_id").notNull().default(""),
+    propertyTitle: text("property_title").notNull().default(""),
     locationName: text("location_name").notNull(),
+    agentId: integer("agent_id").references(() => agentCalendars.id, {
+      onDelete: "set null",
+    }),
     visitorName: text("visitor_name").notNull(),
     visitorEmail: text("visitor_email").notNull(),
     visitorPhone: text("visitor_phone").notNull(),
+    meetingMode: text("meeting_mode").notNull().default("IN_PERSON"), // 'IN_PERSON' | 'VIRTUAL'
+    meetingLink: text("meeting_link").notNull().default(""),
     notes: text("notes").notNull().default(""),
-    status: text("status").notNull().default("CONFIRMED"), // 'CONFIRMED' | 'COMPLETED' | 'CANCELLED' | 'PENDING'
+    status: text("status").notNull().default("CONFIRMED"), // 'PENDING' | 'CONFIRMED' | 'COMPLETED' | 'CANCELLED' | 'NO_SHOW'
     userId: integer("user_id").references(() => users.id, {
       onDelete: "set null",
     }),
     assignedStaffId: integer("assigned_staff_id").references(() => users.id, {
       onDelete: "set null",
     }),
+    bookingFeeLkr: integer("booking_fee_lkr").notNull().default(0),
+    cancellationFeeLkr: integer("cancellation_fee_lkr").notNull().default(0),
+    paymentStatus: text("payment_status").notNull().default("NOT_REQUIRED"),
+    cancellationReason: text("cancellation_reason").notNull().default(""),
+    rescheduledFromId: integer("rescheduled_from_id"),
+    escalationState: text("escalation_state").notNull().default("NONE"),
     calendarEventId: text("calendar_event_id").default(""),
+    externalCalendarProvider: text("external_calendar_provider").notNull().default(""),
     emailSent: boolean("email_sent").notNull().default(false),
+    confirmedAt: timestamp("confirmed_at", { withTimezone: true }),
+    completedAt: timestamp("completed_at", { withTimezone: true }),
+    cancelledAt: timestamp("cancelled_at", { withTimezone: true }),
+    noShowRecordedAt: timestamp("no_show_recorded_at", { withTimezone: true }),
+    metadata: jsonb("metadata").$type<Record<string, unknown>>().notNull().default({}),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [
-    // Partial unique index: only active ('CONFIRMED' / 'PENDING') bookings lock a date+slot
-    // so multiple historical CANCELLED or COMPLETED rows never trigger constraint collisions.
+    // DB-level concurrency protection:
+    // 1) Legacy showroom site visits without agentId/propertyId
     uniqueIndex("uniq_appointment_date_slot_active")
       .on(table.visitDate, table.slotTime)
-      .where(sql`${table.status} IN ('CONFIRMED', 'PENDING')`),
+      .where(sql`${table.status} IN ('CONFIRMED', 'PENDING') AND ${table.agentId} IS NULL AND ${table.propertyId} = ''`),
+    // 2) Same property cannot be double-booked at the same date+slot
+    uniqueIndex("uniq_appt_property_slot_active")
+      .on(table.propertyId, table.visitDate, table.slotTime)
+      .where(sql`${table.status} IN ('CONFIRMED', 'PENDING') AND ${table.propertyId} <> ''`),
+    // 3) Same specialist/agent cannot be double-booked at the same date+slot
+    uniqueIndex("uniq_appt_agent_slot_active")
+      .on(table.agentId, table.visitDate, table.slotTime)
+      .where(sql`${table.status} IN ('CONFIRMED', 'PENDING') AND ${table.agentId} IS NOT NULL`),
     index("idx_appointments_visit_date").on(table.visitDate),
     index("idx_appointments_status").on(table.status),
+    index("idx_appointments_type").on(table.appointmentTypeKey),
+    index("idx_appointments_property").on(table.propertyId),
+    index("idx_appointments_agent").on(table.agentId),
     index("idx_appointments_user_id").on(table.userId),
     index("idx_appointments_visitor_email").on(table.visitorEmail),
+  ]
+);
+
+export const appointmentParticipants = pgTable(
+  "appointment_participants",
+  {
+    id: serial("id").primaryKey(),
+    appointmentId: integer("appointment_id")
+      .notNull()
+      .references(() => appointments.id, { onDelete: "cascade" }),
+    participantType: text("participant_type").notNull().default("CUSTOMER"),
+    userId: integer("user_id").references(() => users.id, { onDelete: "set null" }),
+    name: text("name").notNull(),
+    email: text("email").notNull(),
+    phone: text("phone").notNull().default(""),
+    roleLabel: text("role_label").notNull().default(""),
+    rsvpStatus: text("rsvp_status").notNull().default("INVITED"),
+    notifiedAt: timestamp("notified_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("idx_appt_participants_appt").on(table.appointmentId),
+    index("idx_appt_participants_email").on(table.email),
+  ]
+);
+
+export const appointmentStatusHistory = pgTable(
+  "appointment_status_history",
+  {
+    id: serial("id").primaryKey(),
+    appointmentId: integer("appointment_id")
+      .notNull()
+      .references(() => appointments.id, { onDelete: "cascade" }),
+    previousStatus: text("previous_status").notNull().default(""),
+    newStatus: text("new_status").notNull(),
+    action: text("action").notNull(),
+    reason: text("reason").notNull().default(""),
+    changedByUserId: integer("changed_by_user_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    changedByEmail: text("changed_by_email").notNull().default(""),
+    changedByRole: text("changed_by_role").notNull().default(""),
+    metadata: jsonb("metadata").$type<Record<string, unknown>>().notNull().default({}),
+    changedAt: timestamp("changed_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("idx_appt_status_history_appt").on(table.appointmentId),
+    index("idx_appt_status_history_action").on(table.action),
+  ]
+);
+
+export const appointmentReminders = pgTable(
+  "appointment_reminders",
+  {
+    id: serial("id").primaryKey(),
+    appointmentId: integer("appointment_id")
+      .notNull()
+      .references(() => appointments.id, { onDelete: "cascade" }),
+    reminderCode: text("reminder_code").notNull().unique(),
+    channel: text("channel").notNull().default("EMAIL"), // 'EMAIL' | 'SMS' | 'WHATSAPP' | 'IN_APP'
+    offsetMinutesBefore: integer("offset_minutes_before").notNull().default(1440),
+    scheduledFor: timestamp("scheduled_for", { withTimezone: true }).notNull(),
+    sentAt: timestamp("sent_at", { withTimezone: true }),
+    status: text("status").notNull().default("SCHEDULED"), // 'SCHEDULED' | 'SENT' | 'FAILED' | 'SKIPPED' | 'CANCELLED'
+    recipient: text("recipient").notNull().default(""),
+    subject: text("subject").notNull().default(""),
+    messageBody: text("message_body").notNull().default(""),
+    providerResponse: text("provider_response").notNull().default(""),
+    retryCount: integer("retry_count").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("idx_appt_reminders_appt").on(table.appointmentId),
+    index("idx_appt_reminders_status").on(table.status),
+  ]
+);
+
+export const viewingFeedback = pgTable(
+  "viewing_feedback",
+  {
+    id: serial("id").primaryKey(),
+    appointmentId: integer("appointment_id")
+      .notNull()
+      .references(() => appointments.id, { onDelete: "cascade" }),
+    propertyId: text("property_id").notNull().default(""),
+    submittedByUserId: integer("submitted_by_user_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    submittedByEmail: text("submitted_by_email").notNull(),
+    submittedByName: text("submitted_by_name").notNull(),
+    overallRating: integer("overall_rating").notNull().default(5),
+    conditionRating: integer("condition_rating").notNull().default(5),
+    pricingFeedback: text("pricing_feedback").notNull().default("FAIR"),
+    interestLevel: text("interest_level").notNull().default("MEDIUM"),
+    followUpRequested: boolean("follow_up_requested").notNull().default(false),
+    pros: text("pros").notNull().default(""),
+    concerns: text("concerns").notNull().default(""),
+    privateNotes: text("private_notes").notNull().default(""),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("uniq_viewing_feedback_appt").on(table.appointmentId),
+    index("idx_viewing_feedback_property").on(table.propertyId),
+  ]
+);
+
+export const inspectionRequests = pgTable(
+  "inspection_requests",
+  {
+    id: serial("id").primaryKey(),
+    requestCode: text("request_code").notNull().unique(),
+    appointmentId: integer("appointment_id").references(() => appointments.id, {
+      onDelete: "set null",
+    }),
+    propertyId: text("property_id").notNull().default(""),
+    propertyTitle: text("property_title").notNull().default(""),
+    inspectionCategory: text("inspection_category").notNull().default("ENGINEERING"),
+    requestedByUserId: integer("requested_by_user_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    requestedByEmail: text("requested_by_email").notNull(),
+    requestedByName: text("requested_by_name").notNull(),
+    assignedInspectorId: integer("assigned_inspector_id").references(() => agentCalendars.id, {
+      onDelete: "set null",
+    }),
+    assignedInspectorName: text("assigned_inspector_name").notNull().default(""),
+    assignedInspectorRole: text("assigned_inspector_role").notNull().default("engineer"),
+    priority: text("priority").notNull().default("STANDARD"),
+    scopeNotes: text("scope_notes").notNull().default(""),
+    checklistItems: jsonb("checklist_items")
+      .$type<Array<{ id: string; label: string; required: boolean }>>()
+      .notNull()
+      .default([]),
+    targetDate: text("target_date").notNull(),
+    status: text("status").notNull().default("REQUESTED"),
+    escalationFlag: boolean("escalation_flag").notNull().default(false),
+    feeLkr: integer("fee_lkr").notNull().default(0),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("idx_inspection_requests_property").on(table.propertyId),
+    index("idx_inspection_requests_status").on(table.status),
+    index("idx_inspection_requests_inspector").on(table.assignedInspectorId),
+  ]
+);
+
+export const inspectionReports = pgTable(
+  "inspection_reports",
+  {
+    id: serial("id").primaryKey(),
+    reportCode: text("report_code").notNull().unique(),
+    inspectionRequestId: integer("inspection_request_id")
+      .notNull()
+      .references(() => inspectionRequests.id, { onDelete: "cascade" }),
+    appointmentId: integer("appointment_id").references(() => appointments.id, {
+      onDelete: "set null",
+    }),
+    propertyId: text("property_id").notNull().default(""),
+    propertyTitle: text("property_title").notNull().default(""),
+    inspectorUserId: integer("inspector_user_id").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    inspectorName: text("inspector_name").notNull(),
+    inspectorRole: text("inspector_role").notNull().default("engineer"),
+    overallCondition: text("overall_condition").notNull().default("GOOD"),
+    structuralIntegrityScore: integer("structural_integrity_score").notNull().default(85),
+    valuationEstimateLkr: integer("valuation_estimate_lkr"),
+    summaryFindings: text("summary_findings").notNull().default(""),
+    defectsFound: jsonb("defects_found")
+      .$type<Array<{ id: string; area: string; severity: string; description: string; estimatedRepairLkr: number }>>()
+      .notNull()
+      .default([]),
+    checklistResults: jsonb("checklist_results")
+      .$type<Array<{ id: string; label: string; passed: boolean; notes: string }>>()
+      .notNull()
+      .default([]),
+    recommendations: text("recommendations").notNull().default(""),
+    attachments: jsonb("attachments")
+      .$type<Array<{ name: string; url: string; mimeType: string }>>()
+      .notNull()
+      .default([]),
+    status: text("status").notNull().default("SUBMITTED"),
+    verifiedByEmail: text("verified_by_email").notNull().default(""),
+    verifiedAt: timestamp("verified_at", { withTimezone: true }),
+    submittedAt: timestamp("submitted_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    index("idx_inspection_reports_req").on(table.inspectionRequestId),
+    index("idx_inspection_reports_property").on(table.propertyId),
+    index("idx_inspection_reports_status").on(table.status),
   ]
 );
 
@@ -1970,6 +2320,21 @@ export type IdentityDocumentRow = typeof identityDocuments.$inferSelect;
 export type AccountReviewRow = typeof accountReviews.$inferSelect;
 export type AccountRestrictionRow = typeof accountRestrictions.$inferSelect;
 export type ConsentRecordRow = typeof consentRecords.$inferSelect;
+export type AgentCalendarRow = typeof agentCalendars.$inferSelect;
+export type AppointmentTypeRow = typeof appointmentTypes.$inferSelect;
+export type PropertyAvailabilityRow = typeof propertyAvailability.$inferSelect;
+export type AvailabilitySlotRow = typeof availabilitySlots.$inferSelect;
+export type AppointmentParticipantRow = typeof appointmentParticipants.$inferSelect;
+export type AppointmentStatusHistoryRow = typeof appointmentStatusHistory.$inferSelect;
+export type AppointmentReminderRow = typeof appointmentReminders.$inferSelect;
+export type ViewingFeedbackRow = typeof viewingFeedback.$inferSelect;
+export type InspectionRequestRow = typeof inspectionRequests.$inferSelect;
+export type InspectionReportRow = typeof inspectionReports.$inferSelect;
 
 export * from "./affariSchema.ts";
+export * from "./transactionLegalSchema.ts";
+export * from "./intelligenceFinanceRentalSchema.ts";
+export * from "./partnerLifecycleSchema.ts";
+
+
 

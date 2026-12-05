@@ -1309,3 +1309,62 @@ export async function saveAffariState(next: AffariEcosystemState): Promise<Affar
 export function getCachedAffariState(): AffariEcosystemState | null {
   return cachedState;
 }
+
+export async function appendDigitalPropertyPassportRecord(params: {
+  propertyId: string;
+  propertyTitle?: string;
+  ownerName?: string;
+  ownerEmail?: string;
+  record: PropertyPassportRecord;
+}): Promise<{ passportId: string; passportCode: string; record: PropertyPassportRecord }> {
+  const state = await getAffariState();
+  const targetKey = String(params.propertyId || "").trim().toLowerCase();
+  const targetTitle = String(params.propertyTitle || "").trim().toLowerCase();
+
+  let passport = state.passports.find(
+    (p) =>
+      p.id.toLowerCase() === targetKey ||
+      p.passportCode.toLowerCase() === targetKey ||
+      (targetTitle && p.propertyTitle.toLowerCase() === targetTitle)
+  );
+
+  if (!passport) {
+    const matchedListing = state.properties.find(
+      (pr) =>
+        pr.id.toLowerCase() === targetKey ||
+        pr.title.toLowerCase() === targetTitle
+    );
+    const createdId = params.propertyId || `pass-${Date.now().toString(36)}`;
+    passport = {
+      id: createdId,
+      passportCode: `AB-PASS-${String(state.passports.length + 413).padStart(5, "0")}`,
+      propertyTitle:
+        matchedListing?.title ||
+        params.propertyTitle ||
+        `Property ${params.propertyId}`,
+      propertyType: matchedListing?.propertyType || "Residential House",
+      district: matchedListing?.district || "Colombo",
+      ownerEmail: params.ownerEmail || matchedListing?.contactEmail || "owner@affari.lk",
+      ownerName: params.ownerName || matchedListing?.contactName || "Property Owner",
+      landExtentSummary: matchedListing
+        ? `${matchedListing.landPerches || 0} Perches`
+        : "Verified Property Extent",
+      builtAreaSqFt: matchedListing?.sizeSqFt || 2400,
+      utilityAccountsSummary: "CEB / NWSDB / Fibre Connected",
+      insuranceSummary: "Active Property Protection",
+      records: [],
+      updatedAt: new Date().toISOString(),
+    };
+    state.passports.push(passport);
+  }
+
+  passport.records.unshift(params.record);
+  passport.updatedAt = new Date().toISOString();
+  await saveAffariState(state);
+  return {
+    passportId: passport.id,
+    passportCode: passport.passportCode,
+    record: params.record,
+  };
+}
+

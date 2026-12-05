@@ -4,6 +4,7 @@ import { App as AntdApp, ConfigProvider, Drawer, Modal } from "antd";
 import {
   FiBookOpen,
   FiBriefcase,
+  FiCalendar,
   FiCompass,
   FiExternalLink,
   FiFolder,
@@ -19,6 +20,7 @@ import {
   FiShield,
   FiShoppingBag,
   FiSliders,
+  FiTrendingUp,
   FiUsers,
 } from "react-icons/fi";
 import AxiosConfig from "../Context/AxiosConfig";
@@ -100,6 +102,10 @@ interface AdminPortalShellProps {
 const NAV_ICONS: Record<string, React.ReactNode> = {
   "admin-portal": <FiSliders className="text-[13px]" />,
   founder: <FiCompass className="text-[13px]" />,
+  appointments: <FiCalendar className="text-[13px]" />,
+  "transactions-legal": <FiBriefcase className="text-[13px]" />,
+  "finance-rentals": <FiTrendingUp className="text-[13px]" />,
+  "partners-lifecycle": <FiLayers className="text-[13px]" />,
   locations: <FiMapPin className="text-[13px]" />,
   overview: <FiGrid className="text-[13px]" />,
   designs: <FiLayers className="text-[13px]" />,

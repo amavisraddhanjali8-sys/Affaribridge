@@ -14,9 +14,11 @@ import {
   FiChevronDown,
   FiChevronRight,
   FiCompass,
+  FiDollarSign,
   FiFileText,
   FiHome,
   FiInfo,
+  FiKey,
   FiLayers,
   FiLogOut,
   FiMail,
@@ -27,6 +29,8 @@ import {
   FiSettings,
   FiShield,
   FiSliders,
+  FiTool,
+  FiTrendingUp,
   FiUser,
   FiUsers,
   FiX,
@@ -114,6 +118,54 @@ const DRAWER_EXPLORE_ITEMS: DrawerMenuItem[] = [
     label: "Calculators & Tools",
     subtitle: "Mortgage, yield, rent-vs-buy & document checker",
     Icon: FiSliders,
+  },
+  {
+    to: "/appointments",
+    label: "Viewings & Appointments",
+    subtitle: "Physical/virtual property viewings, consultations & inspections",
+    Icon: FiCalendar,
+  },
+  {
+    to: "/transactions",
+    label: "Offers & Transactions",
+    subtitle: "Offer versioning, negotiations, reservations & handovers",
+    Icon: FiFileText,
+  },
+  {
+    to: "/legal",
+    label: "Legal Services & Counsel",
+    subtitle: "Verified Sri Lankan lawyers, notaries & deed opinions",
+    Icon: FiShield,
+  },
+  {
+    to: "/valuations",
+    label: "Valuations, Intel & IRR",
+    subtitle: "Market indices, certified appraisals & investment analysis",
+    Icon: FiTrendingUp,
+  },
+  {
+    to: "/financing",
+    label: "Financing & Bank Partners",
+    subtitle: "Loan comparisons, stamp duty & consented referrals",
+    Icon: FiDollarSign,
+  },
+  {
+    to: "/rentals",
+    label: "Rentals & Tenancies",
+    subtitle: "Consent screening, invoices, receipts & deposit custody",
+    Icon: FiKey,
+  },
+  {
+    to: "/partner-marketplace",
+    label: "Partner Marketplace",
+    subtitle: "13 verified trades, multi-quote comparisons & service orders",
+    Icon: FiUsers,
+  },
+  {
+    to: "/maintenance",
+    label: "Maintenance & Renovations",
+    subtitle: "Emergency/SLA repairs, schedules, assets, warranties & Passport sync",
+    Icon: FiTool,
   },
   {
     to: "/workspace",
@@ -212,6 +264,12 @@ export default function Navbar() {
       onClick: () => navigate("/profile?tab=rfqs"),
     },
     {
+      key: "appointments",
+      icon: <CalendarOutlined />,
+      label: "Property Viewings & Calendar",
+      onClick: () => navigate("/appointments"),
+    },
+    {
       key: "site-visits",
       icon: <CalendarOutlined />,
       label: "Site Visit Schedules",
@@ -243,6 +301,12 @@ export default function Navbar() {
     },
     ...(user?.role === "admin"
       ? [
+          {
+            key: "admin-appointments",
+            icon: <CalendarOutlined />,
+            label: "Scheduling & Inspections Admin",
+            onClick: () => navigate("/admin/appointments"),
+          },
           {
             key: "admin-iam",
             icon: <SafetyCertificateOutlined />,

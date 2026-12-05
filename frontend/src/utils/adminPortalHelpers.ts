@@ -19,6 +19,39 @@ export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
     matchPaths: ["/AffariFounder"],
   },
   {
+    key: "appointments",
+    label: "Appointments",
+    path: "/admin/appointments",
+    matchPaths: ["/admin/appointments", "/AppointmentsAdmin"],
+  },
+  {
+    key: "transactions-legal",
+    label: "Deals & Legal",
+    path: "/admin/transactions",
+    matchPaths: ["/admin/transactions", "/admin/legal", "/TransactionsLegalAdmin"],
+  },
+  {
+    key: "finance-rentals",
+    label: "Finance & Rentals",
+    path: "/admin/intelligence-finance-rentals",
+    matchPaths: [
+      "/admin/intelligence-finance-rentals",
+      "/admin/valuation",
+      "/admin/financing",
+      "/admin/rentals",
+    ],
+  },
+  {
+    key: "partners-lifecycle",
+    label: "Partners & Care",
+    path: "/admin/partners-marketplace",
+    matchPaths: [
+      "/admin/partners-marketplace",
+      "/admin/maintenance",
+      "/admin/lifecycle",
+    ],
+  },
+  {
     key: "locations",
     label: "Locations",
     path: "/LocationsAdmin",
@@ -143,6 +176,42 @@ export function getAdminBreadcrumb(pathname: string): AdminBreadcrumbMeta {
         parent: "Affari HQ",
         current: "Founder Console",
         title: "Affari HQ",
+        subtitle: "",
+      };
+    case "/admin/appointments":
+    case "/appointmentsadmin":
+      return {
+        parent: "Scheduling",
+        current: "Appointments & Inspections",
+        title: "Appointments & Inspections",
+        subtitle: "",
+      };
+    case "/admin/transactions":
+    case "/admin/legal":
+    case "/transactionslegaladmin":
+      return {
+        parent: "Governance",
+        current: "Transactions & Legal",
+        title: "Transactions & Legal Governance",
+        subtitle: "",
+      };
+    case "/admin/intelligence-finance-rentals":
+    case "/admin/valuation":
+    case "/admin/financing":
+    case "/admin/rentals":
+      return {
+        parent: "Governance",
+        current: "Valuation, Finance & Rentals",
+        title: "Valuation, Finance & Rentals Governance",
+        subtitle: "",
+      };
+    case "/admin/partners-marketplace":
+    case "/admin/maintenance":
+    case "/admin/lifecycle":
+      return {
+        parent: "Governance",
+        current: "Partners & Property Care",
+        title: "Partners, Maintenance & Lifecycle Governance",
         subtitle: "",
       };
     case "/locationsadmin":

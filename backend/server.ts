@@ -10,6 +10,14 @@ import affariRoutes from "./routes/affariRoutes.ts";
 import iamRoutes from "./routes/iamRoutes.ts";
 import affariAdminRoutes from "./routes/affariAdminRoutes.ts";
 import requirementMarketplaceRoutes from "./routes/requirementMarketplaceRoutes.ts";
+import appointmentRoutes from "./routes/appointmentRoutes.ts";
+import transactionRoutes from "./routes/transactionRoutes.ts";
+import legalServiceRoutes from "./routes/legalServiceRoutes.ts";
+import valuationInvestmentRoutes from "./routes/valuationInvestmentRoutes.ts";
+import financingRoutes from "./routes/financingRoutes.ts";
+import rentalTenancyRoutes from "./routes/rentalTenancyRoutes.ts";
+import partnerMarketplaceRoutes from "./routes/partnerMarketplaceRoutes.ts";
+import maintenanceLifecycleRoutes from "./routes/maintenanceLifecycleRoutes.ts";
 import {
   DEFAULT_ABOUT_SECTIONS,
   DEFAULT_CLIENTS,
@@ -296,11 +304,16 @@ function parseCliFlag(flagName: string): string | undefined {
 }
 
 const app = express();
-const PORT =
-  parseInt(
-    parseCliFlag("--port") || process.env.PORT || process.env.DEFAULT_APP_PORT || "3000",
-    10
-  ) || 3000;
+const explicitCliPort = parseCliFlag("--port");
+const preferredDevPort = process.env.DEFAULT_APP_PORT || "3000";
+const rawPort =
+  explicitCliPort ||
+  (process.env.NODE_ENV === "production"
+    ? process.env.PORT || preferredDevPort
+    : process.env.PORT && process.env.PORT !== process.env.NGINX_PORT
+      ? process.env.PORT
+      : preferredDevPort);
+const PORT = parseInt(rawPort, 10) || 3000;
 const HOST = parseCliFlag("--host") || process.env.HOST || "0.0.0.0";
 
 app.set("trust proxy", 1);
@@ -6147,6 +6160,14 @@ app.delete("/api/home-featured-products/accessories/:id", requireAdminOrStaff, a
 });
 
 app.use("/api/affari", affariRoutes);
+app.use("/api/v1", appointmentRoutes);
+app.use("/api/v1", transactionRoutes);
+app.use("/api/v1", legalServiceRoutes);
+app.use("/api/v1", valuationInvestmentRoutes);
+app.use("/api/v1", financingRoutes);
+app.use("/api/v1", rentalTenancyRoutes);
+app.use("/api/v1", partnerMarketplaceRoutes);
+app.use("/api/v1", maintenanceLifecycleRoutes);
 app.use("/api/v1", affariAdminRoutes);
 app.use("/api", affariAdminRoutes);
 app.use("/api/v1", requirementMarketplaceRoutes);
